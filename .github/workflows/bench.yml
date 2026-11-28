@@ -2,6 +2,10 @@ name: Benchmark
 
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Parla branch, tag or full commit SHA (its main when empty)
+        type: string
   push:
     branches:
       - main
@@ -13,7 +17,8 @@ on:
     - cron: '0 6 * * 1'
 
 concurrency:
-  group: '${{ github.workflow }}-${{ github.head_ref || github.sha }}'
+  # by ref too, so runs of two Parla branches do not cancel each other
+  group: '${{ github.workflow }}-${{ github.head_ref || github.sha }}-${{ inputs.ref }}'
   cancel-in-progress: true
 
 permissions: {}
@@ -41,6 +46,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: marcalexiei/parla
+          ref: ${{ inputs.ref }}
           path: .parla
           persist-credentials: false
 
@@ -60,6 +66,7 @@ jobs:
           pnpm --dir .parla install --frozen-lockfile
           pnpm --dir .parla pack:all
           cp -R .parla/.packs .packs
+          git -C .parla describe --always --dirty > .packs/commit
 
       # Not frozen: the tarballs' hashes follow Parla's main.
       - name: Install Dependencies
