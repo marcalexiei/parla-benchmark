@@ -1229,7 +1229,7 @@ packages:
         optional: true
 
   '@parlajs/core@file:.packs/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-gUrBgt2Ctc7CQ/DC25Iz+OD2MyGeH8iQN8GRDUP93b+jmLzfZQw2XdEZnHrMNscZBbS2exFSnaUTqzvkHmm4ng==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
+    resolution: {integrity: sha512-MwXcMJIaiwsiPvNzxVEtKuBGsl4LwDkSPzFU/bRYg6TvlP3P5cLWCliMf1mmOp9E42ogXTlTeVaR78eAXQGK3w==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
 
