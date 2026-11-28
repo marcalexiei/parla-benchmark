@@ -4,7 +4,7 @@ Parla vs other i18n libraries on the same 200 messages: size, speed, type-check 
 
 ## Rules
 
-- **Parla comes from `.packs/`**, refreshed by `pnpm parla:update`; CI packs `main` from `.parla/`.
+- **Parla comes from `.packs/`**, refreshed by `pnpm parla:update`; CI packs `main`, or a manual run's `ref`, from `.parla/`.
 - **A library counts only once `formatting.spec.js` passes for it.**
 - **A new library goes everywhere**: `libraries/`, `libraries.js`, the benches, `size.js`, `types.js`, `summary.js`, `versions.js`.
 - **Compile steps live in `*-catalog.js`**, write to `.tmp/`, and run via `compile.js`.

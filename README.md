@@ -8,7 +8,7 @@ pnpm test           # every library formats the same text
 pnpm bench          # size, types, memory, perf; updates the results below
 ```
 
-CI runs it against Parla's `main` and writes the tables to the job summary.
+CI runs it against Parla's `main` and writes the tables to the job summary. A manual run takes another `ref`: `gh workflow run bench.yml -f ref=<branch>`.
 
 Workarounds:
 
