@@ -1,14 +1,11 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { catalogs } from '../../src/fixtures.js';
 import { named, version } from '../../src/versions.js';
 
-import { dir, hasNamespaceObjects } from './paths.js';
-
-export async function setup() {
+export async function setup(dir) {
   const { build } = await import('@parlajs/compiler');
-  rmSync(dir, { recursive: true, force: true });
   mkdirSync(join(dir, 'locales/en'), { recursive: true });
   writeFileSync(join(dir, 'locales/en/app.json'), JSON.stringify(catalogs.icu));
   const config = {
@@ -26,13 +23,14 @@ export const runtime = {
 
 export const chunk = {
   label: `${named('parla')} compiled chunk (minified JS)`,
-  code: ({ minify }) => minify(join(dir, 'src/parla/messages/en/app.js')),
+  file: './.tmp/src/parla/messages/en/app.js',
 };
 
 export const types = ({ calls }) => ({
   'usage.ts': `import { createParla } from '@parlajs/core';
 import { catalog } from '../src/parla/catalog.js';
-${hasNamespaceObjects() ? "import { app } from '../src/parla/namespaces/app.js';\n" : ''}
-const { app: t } = await createParla({ catalog }).load([${hasNamespaceObjects() ? 'app' : "'app'"}]);
+import { app } from '../src/parla/namespaces/app.js';
+
+const { app: t } = await createParla({ catalog }).load([app]);
 ${calls((key, params) => `t.${key}(${params})`)}`,
 });

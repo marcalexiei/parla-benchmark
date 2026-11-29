@@ -1,8 +1,7 @@
-import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { catalogs } from './fixtures.js';
-import { root } from './paths.js';
+import { adapterPath } from './paths.js';
 
 // Heap after loading one library, then after formatting everything.
 
@@ -12,9 +11,7 @@ const heap = () => {
   return process.memoryUsage().heapUsed;
 };
 
-const adapter = pathToFileURL(join(root, 'libraries', process.argv[2], 'adapter.js')).href;
-// 430 kB, else charged to every library whose adapter reads files.
-await import('node:fs');
+const adapter = pathToFileURL(adapterPath(process.argv[2])).href;
 const before = heap();
 const { formatter } = await import(adapter);
 const format = await formatter();

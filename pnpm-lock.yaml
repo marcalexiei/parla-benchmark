@@ -201,9 +201,6 @@ importers:
       '@types/node':
         specifier: 26.6.7
         version: 26.6.7
-      esbuild:
-        specifier: 0.28.2
-        version: 0.28.2
       lefthook:
         specifier: 2.2.1
         version: 2.2.1
@@ -216,6 +213,9 @@ importers:
       oxlint-tsgolint:
         specifier: 7.0.2008
         version: 7.0.2008
+      rolldown:
+        specifier: 1.2.19
+        version: 1.2.19
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -300,6 +300,9 @@ importers:
 
   libraries/react-intl:
     dependencies:
+      '@formatjs/cli':
+        specifier: 6.23.1
+        version: 6.23.1
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -454,11 +457,17 @@ packages:
   '@emnapi/core@2.0.0-beta.2':
     resolution: {integrity: sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==}
 
+  '@emnapi/core@2.0.0-beta.3':
+    resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
+
   '@emnapi/runtime@1.11.1':
     resolution: {integrity: sha512-vgj7R3y3Wgx24IQaGPA/R6YFXLHVMOZ0uVEyIQPaWs+rd1AzfEMXlAC22FYwO1XkKR6NPsq7mUandH8oIRdZFw==}
 
   '@emnapi/runtime@2.0.0-beta.2':
     resolution: {integrity: sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==}
+
+  '@emnapi/runtime@2.0.0-beta.3':
+    resolution: {integrity: sha512-ayb/PyyLzpwRyFVxeC0uoEHu59QlB1iWGcGsOpXQcaB/Dc+uGfBmNmpCHp3HmTT0t8lSsMmg3j7+tdJW/TlHjQ==}
 
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
@@ -621,6 +630,83 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@formatjs/cli-native-darwin-arm64@1.1.40':
+    resolution: {integrity: sha512-JZL8F4YvD7KQyXL7pT2sYaLhZ3B36AT/9DvvzUbL56MKVjCEZQW9wzajm4h6w5kWggHco4SikGWTTcrTJD2qVg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@formatjs/cli-native-darwin-x64@1.1.8':
+    resolution: {integrity: sha512-+GhcXv/uJdzVpRfM5h7SJ/koZzdrmvzgrDHv5hSUiTi9bvB/x+czSzWW/3A8Aj99rpziwgVPlZK6016ujy0h0w==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@formatjs/cli-native-freebsd-x64@1.1.1':
+    resolution: {integrity: sha512-duGm5kL7tgyz6K6dtFO9J2F+6PHA8+BTod51zpZbuuEAd9oStnif7cFAx2G3+3Vbg0lQHSeRN3lelR11Qeo30A==}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@formatjs/cli-native-linux-arm64-musl@1.0.38':
+    resolution: {integrity: sha512-qW2wMPvo33KoAUZi0Y3CUOnYVfXIIihBlHpSeUQ6tRU7Goyclu7pXg8Sv5fcVuqFWmzOWntxryxoPKgzDhLjiw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@formatjs/cli-native-linux-arm64@1.2.40':
+    resolution: {integrity: sha512-rAKkYVOti1HmX/5U3j6mOcq+6G7UbzOMEFt0tFmFP89USwwpvjBKldVESFCVStOTtcPuaziHy72i4X7VlQkYXQ==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@formatjs/cli-native-linux-x64-musl@1.0.38':
+    resolution: {integrity: sha512-+aSSsMUdtNVWWfKEbX+69kIm04Yqg0cdhDEph1vpgovjWFp7y41qzzF7DSJaPsVO3FUw/CPOg0i4JLcD3r7y4g==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@formatjs/cli-native-linux-x64@1.1.40':
+    resolution: {integrity: sha512-6Z7uWI1PoOt9eRYPm3b/hlZjpG0dxaTCTXo+3JZ87DM8c/HZUelsMt3S0FsPQvpho4Pj2CNSsukIcx6Rrs1W8g==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@formatjs/cli-native-win32-arm64@1.1.8':
+    resolution: {integrity: sha512-WLSgxEcMzKEEpobqc4CMbbchveWM4mbGUsaQg0UwgqWvqa/dW9AqQ1CGhYCTVNqNkddch8X9VXX80vkFl/BwtQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@formatjs/cli-native-win32-x64@1.1.41':
+    resolution: {integrity: sha512-DzLYFdg4YrxV15o/2S1hknDNdeEfHTF0Ubs//W6bruehnQWWt0TTrawSK1Kyd6yCP6G+pK4a3yipyfAcpVkjMQ==}
+    cpu: [x64]
+    os: [win32]
+
+  '@formatjs/cli@6.23.1':
+    resolution: {integrity: sha512-vD+HuiK4vwR95BgMt0tp9DYSIa5vb+82v4u9D+OA5IysCt4mJTyQsbLPF7VdgXA/OECsZllrzEnRImr+PJnyuA==}
+    engines: {node: '>= 20.12.0'}
+    hasBin: true
+    peerDependencies:
+      '@glimmer/env': '*'
+      '@glimmer/reference': '*'
+      '@glimmer/syntax': ^0.84.3 || ^0.95.0 || ^0.97.0
+      '@glimmer/validator': '*'
+      '@vue/compiler-core': '3'
+      content-tag: '4'
+      vue: '3'
+    peerDependenciesMeta:
+      '@glimmer/env':
+        optional: true
+      '@glimmer/reference':
+        optional: true
+      '@glimmer/syntax':
+        optional: true
+      '@glimmer/validator':
+        optional: true
+      '@vue/compiler-core':
+        optional: true
+      content-tag:
+        optional: true
+      vue:
+        optional: true
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -2507,6 +2593,11 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
+  '@emnapi/core@2.0.0-beta.3':
+    dependencies:
+      '@emnapi/wasi-threads': 2.2.0
+      tslib: 2.9.1
+
   '@emnapi/runtime@1.11.1':
     dependencies:
       tslib: 2.9.1
@@ -2517,6 +2608,10 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
+  '@emnapi/runtime@2.0.0-beta.3':
+    dependencies:
+      tslib: 2.9.1
+
   '@emnapi/wasi-threads@1.2.2':
     dependencies:
       tslib: 2.9.1
@@ -2525,7 +2620,6 @@ snapshots:
   '@emnapi/wasi-threads@2.2.0':
     dependencies:
       tslib: 2.9.1
-    optional: true
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -2604,6 +2698,48 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@formatjs/cli-native-darwin-arm64@1.1.40':
+    optional: true
+
+  '@formatjs/cli-native-darwin-x64@1.1.8':
+    optional: true
+
+  '@formatjs/cli-native-freebsd-x64@1.1.1':
+    optional: true
+
+  '@formatjs/cli-native-linux-arm64-musl@1.0.38':
+    optional: true
+
+  '@formatjs/cli-native-linux-arm64@1.2.40':
+    optional: true
+
+  '@formatjs/cli-native-linux-x64-musl@1.0.38':
+    optional: true
+
+  '@formatjs/cli-native-linux-x64@1.1.40':
+    optional: true
+
+  '@formatjs/cli-native-win32-arm64@1.1.8':
+    optional: true
+
+  '@formatjs/cli-native-win32-x64@1.1.41':
+    optional: true
+
+  '@formatjs/cli@6.23.1':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.3
+      '@emnapi/runtime': 2.0.0-beta.3
+    optionalDependencies:
+      '@formatjs/cli-native-darwin-arm64': 1.1.40
+      '@formatjs/cli-native-darwin-x64': 1.1.8
+      '@formatjs/cli-native-freebsd-x64': 1.1.1
+      '@formatjs/cli-native-linux-arm64': 1.2.40
+      '@formatjs/cli-native-linux-arm64-musl': 1.0.38
+      '@formatjs/cli-native-linux-x64': 1.1.40
+      '@formatjs/cli-native-linux-x64-musl': 1.0.38
+      '@formatjs/cli-native-win32-arm64': 1.1.8
+      '@formatjs/cli-native-win32-x64': 1.1.41
 
   '@formatjs/fast-memoize@3.1.8': {}
 
@@ -3374,6 +3510,7 @@ snapshots:
       '@esbuild/win32-arm64': 0.28.2
       '@esbuild/win32-ia32': 0.28.2
       '@esbuild/win32-x64': 0.28.2
+    optional: true
 
   escalade@3.2.0: {}
 
@@ -3807,8 +3944,7 @@ snapshots:
     dependencies:
       is-number: 7.0.0
 
-  tslib@2.9.1:
-    optional: true
+  tslib@2.9.1: {}
 
   typescript@7.0.2:
     optionalDependencies:

@@ -1,8 +1,9 @@
-// Calls per second, from vitest's bench report.
+// Median calls per second, from vitest's bench report.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { BATCH } from './batch.js';
 import { root, tmp } from './paths.js';
 
 export function measureSpeed() {
@@ -21,7 +22,7 @@ export function measureSpeed() {
       ...Object.fromEntries(
         test.benchmarks
           .flatMap((benchmark) => benchmark.tasks)
-          .map((task) => [task.name, task.throughput.mean]),
+          .map((task) => [task.name, task.throughput.p50 * BATCH]),
       ),
     }));
 }

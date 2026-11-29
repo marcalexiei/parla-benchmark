@@ -1,13 +1,7 @@
-import { pathToFileURL } from 'node:url';
-
 import { setupI18n } from '@lingui/core';
 
-import { compiledPath } from './paths.js';
-
-const compiledUrl = pathToFileURL(compiledPath).href;
-
 const create = async () => {
-  const { messages } = await import(compiledUrl);
+  const { messages } = await import('./.tmp/en.js');
   const i18n = setupI18n();
   i18n.loadAndActivate({ locale: 'en', messages });
   return i18n;

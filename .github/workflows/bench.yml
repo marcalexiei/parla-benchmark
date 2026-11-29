@@ -72,10 +72,10 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --no-frozen-lockfile
 
-      - name: README and overview match results/latest.json
+      - name: README, tables and overview match the newest run
         run: |
           pnpm render
-          git diff --exit-code -- README.md results/overview.svg
+          git diff --exit-code -- README.md results
 
       - name: Format
         run: pnpm run format:check

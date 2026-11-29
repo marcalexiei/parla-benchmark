@@ -1,21 +1,22 @@
-import { createIntl } from 'react-intl';
+import { createIntl, createIntlCache } from 'react-intl';
 
-import { catalogs } from '../../src/fixtures.js';
-
-// A copy, as if parsed from JSON, so memory.js counts it here.
-const messages = structuredClone(catalogs.icu);
-
-const create = () => createIntl({ locale: 'en', messages });
-export const formatter = () => {
-  const intl = create();
+const create = async () => {
+  const { default: messages } = await import('./.tmp/en.json');
+  return createIntl({ locale: 'en', messages }, createIntlCache());
+};
+export const formatter = async () => {
+  const intl = await create();
   return (key, params) => intl.formatMessage({ id: key }, params);
 };
-export const calls = ({ greet, count }) => {
-  const intl = create();
+export const calls = async ({ greet, count }) => {
+  const intl = await create();
   return {
     plain: () => intl.formatMessage({ id: 'plain42' }),
     interpolation: () => intl.formatMessage({ id: 'greet7' }, greet),
     plural: () => intl.formatMessage({ id: 'count7' }, count),
-    cold: () => create().formatMessage({ id: 'plain1' }),
+    cold: async () => {
+      const fresh = await create();
+      return fresh.formatMessage({ id: 'plain1' });
+    },
   };
 };

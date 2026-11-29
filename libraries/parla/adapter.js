@@ -1,14 +1,7 @@
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
-
 import { createParla } from '@parlajs/core';
 
-import { appModule, dir, hasNamespaceObjects } from './paths.js';
-
-const { catalog } = await import(pathToFileURL(join(dir, 'src/parla/catalog.js')).href);
-const { app } = hasNamespaceObjects()
-  ? await import(pathToFileURL(appModule).href)
-  : { app: 'app' };
+import { catalog } from './.tmp/src/parla/catalog.js';
+import { app } from './.tmp/src/parla/namespaces/app.js';
 
 const create = async () => {
   const translations = await createParla({ catalog }).load([app]);

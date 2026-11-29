@@ -1,5 +1,12 @@
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { catalogs } from '../../src/fixtures.js';
 import { named, version } from '../../src/versions.js';
+
+export const setup = (dir) => {
+  writeFileSync(join(dir, 'en.json'), JSON.stringify(catalogs.i18next));
+};
 
 export const runtime = {
   label: `i18next ${version('i18next', 'i18next')} + react-i18next ${version('i18next', 'react-i18next')}`,
@@ -8,7 +15,7 @@ export const runtime = {
 
 export const chunk = {
   label: `${named('i18next')} JSON (\`{{var}}\`, \`_one\`/\`_other\` plurals)`,
-  code: () => Buffer.from(JSON.stringify(catalogs.i18next)),
+  file: './.tmp/en.json',
 };
 
 export const types = ({ calls, object }) => ({
@@ -20,6 +27,8 @@ import type resources from './resources.js';
 declare module 'i18next' {
   interface CustomTypeOptions {
     resources: { translation: typeof resources };
+    keySeparator: false;
+    nsSeparator: false;
   }
 }
 ${calls((key, params) => `i18next.t('${key}'${params && `, ${params}`})`)}`,

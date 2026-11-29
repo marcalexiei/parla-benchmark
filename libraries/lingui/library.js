@@ -1,15 +1,12 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { catalogs } from '../../src/fixtures.js';
 import { named, version } from '../../src/versions.js';
 
-import { compiledPath, dir } from './paths.js';
-
 /** Writes what `lingui compile` writes. */
-export async function setup() {
+export async function setup(dir) {
   const { createCompiledCatalog } = await import('@lingui/cli/api');
-  rmSync(dir, { recursive: true, force: true });
-  mkdirSync(dir, { recursive: true });
   const { source, errors } = createCompiledCatalog('en', catalogs.icu, {
     namespace: 'es',
     strict: true,
@@ -17,7 +14,7 @@ export async function setup() {
   if (errors.length > 0) {
     throw new Error(`lingui: ${errors.map((error) => error.id).join(', ')}`);
   }
-  writeFileSync(compiledPath, source);
+  writeFileSync(join(dir, 'en.js'), source);
 }
 
 export const runtime = {
@@ -29,7 +26,7 @@ export const runtime = {
 
 export const chunk = {
   label: `${named('lingui')} compiled catalog (minified JS)`,
-  code: ({ minify }) => minify(compiledPath),
+  file: './.tmp/en.js',
 };
 
 export const types = ({ calls, object }) => ({

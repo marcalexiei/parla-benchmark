@@ -26,10 +26,7 @@ const metrics = ({ runtime, chunk, types, heap, speed, messages }) => [
   metric({ title: 'Runtime, gzip', rows: runtime, key: 'gzip', print: format.kb }),
   metric({
     title: `One locale, ${messages} messages, gzip`,
-    // They ship the same JSON, measured once.
-    rows: chunk.flatMap((row) =>
-      row.id === 'i18next-icu' ? [row, { ...row, id: 'react-intl' }] : [row],
-    ),
+    rows: chunk,
     key: 'gzip',
     print: format.kb,
   }),

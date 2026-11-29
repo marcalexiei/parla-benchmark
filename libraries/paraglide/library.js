@@ -1,16 +1,18 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
+import { bundle } from '../../src/build.js';
 import { catalogs } from '../../src/fixtures.js';
 import { named } from '../../src/versions.js';
 
-import { dir, outdir } from './paths.js';
+// What Paraglide's own per-locale build passes, and defines per locale.
+const staticLocale = '/** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__';
+export const define = { 'globalThis.__PARAGLIDE_STATIC_LOCALE__': '"en"' };
 
-export async function setup() {
+export async function setup(dir) {
   const { compile } = await import('@inlang/paraglide-js');
-  rmSync(dir, { recursive: true, force: true });
-  mkdirSync(join(dir, 'project.inlang'), { recursive: true });
+  mkdirSync(join(dir, 'project.inlang'));
   mkdirSync(join(dir, 'messages'));
   writeFileSync(join(dir, 'messages/en.json'), JSON.stringify(catalogs.paraglide));
   writeFileSync(
@@ -25,36 +27,40 @@ export async function setup() {
   );
   await compile({
     project: join(dir, 'project.inlang'),
-    outdir,
-    // The default's cookie is browser-only.
-    strategy: ['globalVariable', 'baseLocale'],
+    outdir: join(dir, 'out'),
+    isServer: 'false',
     isDevelopment: 'false',
+    experimentalStaticLocale: staticLocale,
     // For the types project.
     emitTsDeclarations: true,
     emitGitIgnore: false,
     emitPrettierIgnore: false,
     emitReadme: false,
   });
+  // Names each message without keeping its key, as an app's calls do.
+  writeFileSync(
+    join(dir, 'app.js'),
+    `import { m } from './out/messages.js';\nexport default [${Object.keys(catalogs.paraglide)
+      .map((key) => `m.${key}`)
+      .join(', ')}];\n`,
+  );
 }
 
 export const runtime = {
   label: `${named('paraglide')} (generated runtime, no React binding)`,
-  entry: `export { getLocale, setLocale, locales } from './.tmp/out/runtime.js'; export { plural } from './.tmp/out/registry.js';`,
-};
-
-// Counted as runtime above.
-const external = {
-  name: 'paraglide-runtime',
-  setup: (plugin) =>
-    plugin.onResolve({ filter: /\/(?:runtime|registry)\.js$/ }, (args) => ({
-      path: args.path,
-      external: true,
-    })),
+  entry: `export { getLocale, setLocale, locales } from './out/runtime.js'; export { plural } from './out/registry.js';`,
 };
 
 export const chunk = {
-  label: `${named('paraglide')} message functions (minified JS)`,
-  code: ({ bundle }) => bundle(`export * as m from './.tmp/out/messages.js';`, [external]),
+  label: `${named('paraglide')} message functions (minified JS, one locale's build)`,
+  // Bundled with the runtime, which then is in a chunk of its own.
+  code: async () => {
+    const { app } = await bundle('paraglide', {
+      input: { app: './.tmp/app.js', runtime: './.tmp/runtime.js' },
+      define,
+    });
+    return app;
+  },
 };
 
 export const types = ({ calls }) => ({

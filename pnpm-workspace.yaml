@@ -10,7 +10,7 @@ overrides:
   '@parlajs/format-mf2': file:.packs/parlajs-format-mf2-0.0.0.tgz
 
 allowBuilds:
-  # fetches its platform binary in a postinstall
+  # @lingui/cli's; fetches its platform binary in a postinstall
   esbuild: true
   # its postinstall fetches its platform binary and installs the hooks
   lefthook: true

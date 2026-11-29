@@ -51,20 +51,20 @@ const sectionTable = (data, section) => {
   );
 };
 
-const speedTable = ({ speed, names }) => {
-  const ids = Object.keys(names);
-  return table(
-    ['', ...Object.values(names)],
-    speed.map((row) => [
-      row.id,
-      ...ids.map((id) =>
-        id === 'parla'
-          ? perSecond(row.parla)
-          : `${perSecond(row[id])} (${versus(row.parla, row[id])})`,
-      ),
-    ]),
-  );
+const speedCell = (row, id) => {
+  if (row[id] === undefined) {
+    return 'none';
+  }
+  return id === 'parla'
+    ? perSecond(row.parla)
+    : `${perSecond(row[id])} (${versus(row.parla, row[id])})`;
 };
+
+const speedTable = ({ speed, names }) =>
+  table(
+    ['', ...Object.values(names)],
+    speed.map((row) => [row.id, ...Object.keys(names).map((id) => speedCell(row, id))]),
+  );
 
 const titles = {
   runtime: () => 'Runtime (minified, React excluded)',
@@ -88,9 +88,7 @@ export const tables = (data, level = 2) =>
     )
     .join('\n\n');
 
-export const runId = ({ date, parla }) => `${date.slice(0, 10)}_${parla}`;
-
-/** What the README and an archived run show. */
+/** What the README and a run's page show. */
 export const report = (
   data,
   level,

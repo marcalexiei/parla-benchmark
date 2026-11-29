@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@formatjs/cli": "6.23.1",
     "react": "19.3.1",
     "react-intl": "12.2.1"
   },

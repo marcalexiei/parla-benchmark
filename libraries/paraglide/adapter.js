@@ -1,28 +1,13 @@
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { m } from './.tmp/out/messages.js';
 
-import { outdir } from './paths.js';
-
-const load = async (file) => import(pathToFileURL(join(outdir, file)).href);
-
-// No instance: messages read the current locale.
-const { m } = await load('messages.js');
-const { setLocale } = await load('runtime.js');
-
-const create = () => {
-  setLocale('en', { reload: false });
-  return m;
-};
+// No instance and no load, so no cold start: an app imports the messages it calls.
 export const formatter = () => {
-  const messages = create();
+  // `import/namespace` cannot check a key it only sees once compiled.
+  const messages = m;
   return (key, params) => messages[key](params);
 };
-export const calls = ({ greet, count }) => {
-  const messages = create();
-  return {
-    plain: () => messages.plain42(),
-    interpolation: () => messages.greet7(greet),
-    plural: () => messages.count7(count),
-    cold: () => create().plain1(),
-  };
-};
+export const calls = ({ greet, count }) => ({
+  plain: () => m.plain42(),
+  interpolation: () => m.greet7(greet),
+  plural: () => m.count7(count),
+});

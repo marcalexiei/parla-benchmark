@@ -1,11 +1,12 @@
 {
-  "date": "2026-11-29T07:30:44.172Z",
+  "date": "2026-11-29T08:02:00.626Z",
   "parla": "33942bd",
   "cpu": "Apple M3",
   "platform": "darwin-arm64",
   "node": "v26.13.1",
   "typescript": "TypeScript 7.0.2",
   "versions": [
+    "@formatjs/cli 6.23.1",
     "@inlang/paraglide-js 3.2.2",
     "@inlang/plugin-message-format 4.6.2",
     "@lingui/cli 6.12.0",
@@ -17,7 +18,6 @@
     "@parlajs/core 0.0.0 (33942bd)",
     "@parlajs/react 0.0.0 (33942bd)",
     "@types/node 26.6.7",
-    "esbuild 0.28.2",
     "i18next 27.2.7",
     "i18next-icu 2.7.1",
     "intl-messageformat 12.2.1",
@@ -29,6 +29,7 @@
     "react-dom 19.3.1",
     "react-i18next 18.0.3",
     "react-intl 12.2.1",
+    "rolldown 1.2.19",
     "typescript 7.0.2",
     "vitest 5.1.1"
   ],
@@ -46,53 +47,53 @@
     {
       "id": "parla",
       "label": "@parlajs/react 0.0.0 (33942bd), includes core",
-      "min": 7065,
-      "gzip": 3249,
-      "brotli": 2931
+      "min": 7151,
+      "gzip": 3065,
+      "brotli": 2782
     },
     {
       "id": "i18next",
       "label": "i18next 27.2.7 + react-i18next 18.0.3",
-      "min": 56171,
-      "gzip": 18656,
-      "brotli": 16934
+      "min": 55909,
+      "gzip": 18005,
+      "brotli": 16295
     },
     {
       "id": "i18next-icu",
       "label": "i18next 27.2.7 + react-i18next 18.0.3 + i18next-icu 2.7.1",
-      "min": 98653,
-      "gzip": 31663,
-      "brotli": 28009
+      "min": 97800,
+      "gzip": 30722,
+      "brotli": 27093
     },
     {
       "id": "react-intl",
-      "label": "react-intl 12.2.1 (includes the ICU parser)",
-      "min": 51624,
-      "gzip": 15116,
-      "brotli": 13512
+      "label": "react-intl 12.2.1 (without the ICU parser)",
+      "min": 23040,
+      "gzip": 6917,
+      "brotli": 6229
     },
     {
       "id": "lingui",
       "label": "@lingui/core 6.12.0 + @lingui/react 6.12.0",
-      "min": 10738,
-      "gzip": 4462,
-      "brotli": 3992
+      "min": 10244,
+      "gzip": 4227,
+      "brotli": 3768
     },
     {
       "id": "paraglide",
       "label": "paraglide 3.2.2 (generated runtime, no React binding)",
-      "min": 11501,
-      "gzip": 4332,
-      "brotli": 3888
+      "min": 3285,
+      "gzip": 1606,
+      "brotli": 1433
     }
   ],
   "chunk": [
     {
       "id": "parla",
       "label": "parla 0.0.0 (33942bd) compiled chunk (minified JS)",
-      "min": 13346,
-      "gzip": 1294,
-      "brotli": 796
+      "min": 13356,
+      "gzip": 1304,
+      "brotli": 819
     },
     {
       "id": "i18next",
@@ -103,33 +104,40 @@
     },
     {
       "id": "i18next-icu",
-      "label": "i18next-icu 2.7.1 / react-intl 12.2.1 JSON (ICU strings, parsed in the browser)",
+      "label": "i18next-icu 2.7.1 JSON (ICU strings, parsed in the browser)",
       "min": 10815,
       "gzip": 1151,
       "brotli": 694
     },
     {
+      "id": "react-intl",
+      "label": "react-intl 12.2.1 JSON (precompiled ASTs)",
+      "min": 20775,
+      "gzip": 1244,
+      "brotli": 866
+    },
+    {
       "id": "lingui",
       "label": "lingui 6.12.0 compiled catalog (minified JS)",
-      "min": 12033,
-      "gzip": 1174,
-      "brotli": 787
+      "min": 12040,
+      "gzip": 1176,
+      "brotli": 796
     },
     {
       "id": "paraglide",
-      "label": "paraglide 3.2.2 message functions (minified JS)",
-      "min": 40113,
-      "gzip": 4742,
-      "brotli": 2999
+      "label": "paraglide 3.2.2 message functions (minified JS, one locale's build)",
+      "min": 12515,
+      "gzip": 769,
+      "brotli": 537
     }
   ],
   "types": [
     {
       "id": "baseline",
       "label": "baseline (200 string literals)",
-      "check": 0,
-      "total": 20,
-      "memory": 23.908203125,
+      "check": 1,
+      "total": 21,
+      "memory": 23.93359375,
       "types": 945,
       "instantiations": 1
     },
@@ -137,8 +145,8 @@
       "id": "parla",
       "label": "parla 0.0.0 (33942bd)",
       "check": 2,
-      "total": 21,
-      "memory": 24.9111328125,
+      "total": 22,
+      "memory": 24.9091796875,
       "types": 1009,
       "instantiations": 213
     },
@@ -146,26 +154,35 @@
       "id": "i18next",
       "label": "i18next 27.2.7",
       "check": 66,
-      "total": 85,
-      "memory": 48.7060546875,
-      "types": 14563,
-      "instantiations": 99639
+      "total": 92,
+      "memory": 48.3369140625,
+      "types": 14033,
+      "instantiations": 90144
+    },
+    {
+      "id": "i18next-icu",
+      "label": "i18next-icu 2.7.1",
+      "check": 62,
+      "total": 86,
+      "memory": 47.712890625,
+      "types": 14257,
+      "instantiations": 91829
     },
     {
       "id": "react-intl",
       "label": "react-intl 12.2.1",
       "check": 20,
-      "total": 41,
-      "memory": 38.5068359375,
-      "types": 8363,
-      "instantiations": 10544
+      "total": 43,
+      "memory": 39.2470703125,
+      "types": 6956,
+      "instantiations": 17997
     },
     {
       "id": "lingui",
       "label": "lingui 6.12.0",
       "check": 1,
-      "total": 20,
-      "memory": 24.8046875,
+      "total": 21,
+      "memory": 24.810546875,
       "types": 1619,
       "instantiations": 9
     },
@@ -173,8 +190,8 @@
       "id": "paraglide",
       "label": "paraglide 3.2.2",
       "check": 2,
-      "total": 20,
-      "memory": 26.6796875,
+      "total": 22,
+      "memory": 26.67578125,
       "types": 1643,
       "instantiations": 804
     }
@@ -183,76 +200,75 @@
     {
       "id": "parla",
       "label": "parla 0.0.0 (33942bd)",
-      "loaded": 366840,
-      "formatted": 457584
+      "loaded": 155912,
+      "formatted": 243976
     },
     {
       "id": "i18next",
       "label": "i18next 27.2.7",
-      "loaded": 357512,
-      "formatted": 578256
+      "loaded": 266240,
+      "formatted": 474280
     },
     {
       "id": "i18next-icu",
       "label": "i18next-icu 2.7.1",
-      "loaded": 728528,
-      "formatted": 1652064
+      "loaded": 432136,
+      "formatted": 1363128
     },
     {
       "id": "react-intl",
       "label": "react-intl 12.2.1",
-      "loaded": 762688,
-      "formatted": 1129448
+      "loaded": 529496,
+      "formatted": 625424
     },
     {
       "id": "lingui",
       "label": "lingui 6.12.0",
-      "loaded": 576120,
-      "formatted": 630528
+      "loaded": 123144,
+      "formatted": 176368
     },
     {
       "id": "paraglide",
       "label": "paraglide 3.2.2",
-      "loaded": 1753568,
-      "formatted": 1762992
+      "loaded": 223512,
+      "formatted": 292008
     }
   ],
   "speed": [
     {
       "id": "plain string",
-      "parla": 38077258.92566481,
-      "lingui": 14478589.724722123,
-      "paraglide": 11327761.002623823,
-      "react-intl": 1724153.3318658774,
-      "i18next-icu": 997422.850338493,
-      "i18next": 890102.8456644159
+      "paraglide": 237586124.98617476,
+      "parla": 237586124.98617476,
+      "react-intl": 46968202.52684679,
+      "lingui": 15009380.862952525,
+      "i18next-icu": 1113094.9423088108,
+      "i18next": 978253.9150460822
     },
     {
       "id": "interpolation",
-      "parla": 37269080.42549967,
-      "paraglide": 10404986.927407257,
-      "lingui": 7119772.83308929,
-      "react-intl": 1258781.60208926,
-      "i18next-icu": 877815.4182936866,
-      "i18next": 720390.0216573359
+      "paraglide": 121212121.20078969,
+      "parla": 107135204.6247039,
+      "lingui": 7334927.457528945,
+      "react-intl": 1095489.4318126624,
+      "i18next-icu": 965911.5346812087,
+      "i18next": 765929.0261513508
     },
     {
       "id": "plural",
-      "parla": 2786710.6685495856,
-      "paraglide": 1497734.19151911,
-      "lingui": 853367.4803918931,
-      "i18next": 466167.52020000614,
-      "react-intl": 453802.38651009183,
-      "i18next-icu": 310236.1909882046
+      "parla": 2869440.459109994,
+      "paraglide": 1921152.0796028213,
+      "lingui": 861542.3848701082,
+      "i18next": 494417.2924300008,
+      "react-intl": 408135.5288657303,
+      "i18next-icu": 353669.31918663334
     },
     {
       "id": "cold start (create + load + 1 message)",
-      "paraglide": 7184489.0041690655,
-      "parla": 296475.7211723043,
-      "react-intl": 248069.27141810965,
-      "i18next": 77998.16877153453,
-      "i18next-icu": 62695.15531518981,
-      "lingui": 6923.192260450029
+      "lingui": 456707.96825668146,
+      "react-intl": 295255.69364065083,
+      "parla": 198025.53584934058,
+      "i18next": 45583.23115506397,
+      "i18next-icu": 39563.95708445723
     }
   ]
 }
