@@ -1,6 +1,5 @@
 // Runtime and per-locale payload sizes, in bytes.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 
 import { build, transform } from 'esbuild';
@@ -9,7 +8,6 @@ import { catalogs } from './fixtures.js';
 import * as lingui from './lingui-catalog.js';
 import * as parla from './parla-catalog.js';
 import { root } from './paths.js';
-import * as typesafe from './typesafe-catalog.js';
 import { named, version } from './versions.js';
 
 const sizes = (code) => ({
@@ -59,10 +57,6 @@ const runtimes = {
     `${named('paraglide')} (generated runtime, no React binding)`,
     `export { getLocale, setLocale, locales } from './.tmp/paraglide/out/runtime.js'; export { plural } from './.tmp/paraglide/out/registry.js';`,
   ],
-  'typesafe-i18n': [
-    `${named('typesafe-i18n')} + typesafe-i18n/react`,
-    `export { i18n, i18nObject } from 'typesafe-i18n'; export { initI18nReact } from 'typesafe-i18n/react';`,
-  ],
 };
 
 const minify = async (path) => {
@@ -93,10 +87,6 @@ const payloads = async () => ({
   paraglide: [
     `${named('paraglide')} message functions (minified JS)`,
     await bundle(`export * as m from './.tmp/paraglide/out/messages.js';`, [paraglideRuntime]),
-  ],
-  'typesafe-i18n': [
-    `${named('typesafe-i18n')} locale (minified JS, parsed in the browser)`,
-    await minify(join(typesafe.outdir, 'en/index.js')),
   ],
 });
 

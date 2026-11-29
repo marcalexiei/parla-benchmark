@@ -5,7 +5,6 @@ import * as lingui from './libraries/lingui.js';
 import * as paraglide from './libraries/paraglide.js';
 import * as parla from './libraries/parla.js';
 import * as reactIntl from './libraries/react-intl.js';
-import * as typesafe from './libraries/typesafe-i18n.js';
 
 export const libraries = {
   parla,
@@ -14,5 +13,4 @@ export const libraries = {
   'react-intl': reactIntl,
   lingui,
   paraglide,
-  'typesafe-i18n': typesafe,
 };

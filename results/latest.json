@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T07:20:49.876Z",
+  "date": "2026-11-29T07:25:39.903Z",
   "parla": "33942bd",
   "cpu": "Apple M3",
   "platform": "darwin-arm64",
@@ -29,7 +29,6 @@
     "react-dom 19.3.1",
     "react-i18next 18.0.3",
     "react-intl 12.2.1",
-    "typesafe-i18n 5.27.1",
     "typescript 7.0.2",
     "vitest 5.1.1"
   ],
@@ -39,8 +38,7 @@
     "i18next-icu": "i18next-icu 2.7.1",
     "react-intl": "react-intl 12.2.1",
     "lingui": "lingui 6.12.0",
-    "paraglide": "paraglide 3.2.2",
-    "typesafe-i18n": "typesafe-i18n 5.27.1"
+    "paraglide": "paraglide 3.2.2"
   },
   "messages": 200,
   "runs": 5,
@@ -86,13 +84,6 @@
       "min": 11501,
       "gzip": 4332,
       "brotli": 3888
-    },
-    {
-      "id": "typesafe-i18n",
-      "label": "typesafe-i18n 5.27.1 + typesafe-i18n/react",
-      "min": 4761,
-      "gzip": 1655,
-      "brotli": 1466
     }
   ],
   "chunk": [
@@ -130,13 +121,6 @@
       "min": 40113,
       "gzip": 4742,
       "brotli": 2999
-    },
-    {
-      "id": "typesafe-i18n",
-      "label": "typesafe-i18n 5.27.1 locale (minified JS, parsed in the browser)",
-      "min": 9518,
-      "gzip": 1049,
-      "brotli": 628
     }
   ],
   "types": [
@@ -144,8 +128,8 @@
       "id": "baseline",
       "label": "baseline (200 string literals)",
       "check": 0,
-      "total": 21,
-      "memory": 23.939453125,
+      "total": 18,
+      "memory": 23.9462890625,
       "types": 945,
       "instantiations": 1
     },
@@ -153,26 +137,26 @@
       "id": "parla",
       "label": "parla 0.0.0 (33942bd)",
       "check": 1,
-      "total": 21,
-      "memory": 24.916015625,
+      "total": 19,
+      "memory": 24.9189453125,
       "types": 1009,
       "instantiations": 213
     },
     {
       "id": "i18next",
       "label": "i18next 27.2.7",
-      "check": 63,
-      "total": 82,
-      "memory": 48.642578125,
+      "check": 62,
+      "total": 80,
+      "memory": 48.64453125,
       "types": 14563,
       "instantiations": 99639
     },
     {
       "id": "react-intl",
       "label": "react-intl 12.2.1",
-      "check": 21,
-      "total": 42,
-      "memory": 38.5048828125,
+      "check": 20,
+      "total": 41,
+      "memory": 38.4697265625,
       "types": 8363,
       "instantiations": 10544
     },
@@ -180,8 +164,8 @@
       "id": "lingui",
       "label": "lingui 6.12.0",
       "check": 1,
-      "total": 20,
-      "memory": 24.8037109375,
+      "total": 19,
+      "memory": 24.779296875,
       "types": 1619,
       "instantiations": 9
     },
@@ -189,19 +173,10 @@
       "id": "paraglide",
       "label": "paraglide 3.2.2",
       "check": 2,
-      "total": 23,
-      "memory": 26.6494140625,
+      "total": 21,
+      "memory": 26.6474609375,
       "types": 1643,
       "instantiations": 804
-    },
-    {
-      "id": "typesafe-i18n",
-      "label": "typesafe-i18n 5.27.1",
-      "check": 3,
-      "total": 27,
-      "memory": 26.4296875,
-      "types": 1945,
-      "instantiations": 1693
     }
   ],
   "heap": [
@@ -240,54 +215,44 @@
       "label": "paraglide 3.2.2",
       "loaded": 2215328,
       "formatted": 2224472
-    },
-    {
-      "id": "typesafe-i18n",
-      "label": "typesafe-i18n 5.27.1",
-      "loaded": 868608,
-      "formatted": 944736
     }
   ],
   "speed": [
     {
       "id": "plain string",
-      "parla": 38188332.99841458,
-      "lingui": 14735738.749587562,
-      "typesafe-i18n": 12809559.294732831,
-      "paraglide": 10717308.73598455,
-      "react-intl": 1726863.6945445351,
-      "i18next-icu": 1001871.4787413715,
-      "i18next": 911356.0400727664
+      "parla": 43462780.393275924,
+      "lingui": 14235473.765540268,
+      "paraglide": 10649005.495010292,
+      "react-intl": 1726432.8020844916,
+      "i18next-icu": 986742.4677910351,
+      "i18next": 879198.0527544038
     },
     {
       "id": "interpolation",
-      "parla": 35716159.96636211,
-      "paraglide": 10146427.945015036,
-      "typesafe-i18n": 7990313.368601073,
-      "lingui": 7089943.904657944,
-      "react-intl": 1293604.2659609925,
-      "i18next-icu": 866048.7532836597,
-      "i18next": 718395.5628666037
+      "parla": 35470960.68665546,
+      "paraglide": 9366845.92182494,
+      "lingui": 7136443.615833819,
+      "react-intl": 1304900.8119113666,
+      "i18next-icu": 854970.8122187967,
+      "i18next": 704389.2328319857
     },
     {
       "id": "plural",
-      "parla": 2772427.4612222943,
-      "typesafe-i18n": 2485154.9943051394,
-      "paraglide": 1517218.3346885461,
-      "lingui": 832694.3131748437,
-      "i18next": 455158.6027786072,
-      "react-intl": 454537.04340951395,
-      "i18next-icu": 325285.1064404737
+      "parla": 2849186.3875760254,
+      "paraglide": 1485401.0893915629,
+      "lingui": 808905.6991170376,
+      "i18next": 447316.03061572806,
+      "react-intl": 444449.937331785,
+      "i18next-icu": 316275.6671387043
     },
     {
       "id": "cold start (create + load + 1 message)",
-      "paraglide": 7642433.541574782,
-      "parla": 295649.73031712876,
-      "react-intl": 248504.74091695933,
-      "i18next": 79044.16563312605,
-      "i18next-icu": 61273.43892296311,
-      "typesafe-i18n": 25364.126936923945,
-      "lingui": 6718.398253566462
+      "paraglide": 7324211.3569604475,
+      "parla": 284026.9786992626,
+      "react-intl": 241968.53914542418,
+      "i18next": 77345.56592792178,
+      "i18next-icu": 59517.22789833177,
+      "lingui": 6386.728633311181
     }
   ]
 }

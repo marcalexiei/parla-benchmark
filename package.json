@@ -43,7 +43,6 @@
     "react-dom": "19.3.1",
     "react-i18next": "18.0.3",
     "react-intl": "12.2.1",
-    "typesafe-i18n": "5.27.1",
     "typescript": "7.0.2",
     "vitest": "5.1.1"
   },

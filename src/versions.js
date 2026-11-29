@@ -21,7 +21,6 @@ const packages = {
   'react-intl': 'react-intl',
   lingui: '@lingui/core',
   paraglide: '@inlang/paraglide-js',
-  'typesafe-i18n': 'typesafe-i18n',
 };
 
 /** In the tables' order. Not from `libraries.js`, which loads compiled catalogs. */

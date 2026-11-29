@@ -9,7 +9,6 @@ const {
   'react-intl': { create: createReactIntl },
   lingui: { create: createLingui },
   paraglide: { create: createParaglide },
-  'typesafe-i18n': { create: createTypesafe },
 } = libraries;
 
 const parlaT = await createParlaT();
@@ -18,7 +17,6 @@ const icu = createI18nextIcu();
 const intl = createReactIntl();
 const lingui = await createLingui();
 const m = createParaglide();
-const { LL } = await createTypesafe();
 
 describe('formatting', () => {
   it('plain string', async ({ bench }) => {
@@ -29,7 +27,6 @@ describe('formatting', () => {
       bench('react-intl', () => intl.formatMessage({ id: 'plain42' })),
       bench('lingui', () => lingui._('plain42')),
       bench('paraglide', () => m.plain42()),
-      bench('typesafe-i18n', () => LL.plain42()),
     );
   });
 
@@ -42,7 +39,6 @@ describe('formatting', () => {
       bench('react-intl', () => intl.formatMessage({ id: 'greet7' }, params)),
       bench('lingui', () => lingui._('greet7', params)),
       bench('paraglide', () => m.greet7(params)),
-      bench('typesafe-i18n', () => LL.greet7(params)),
     );
   });
 
@@ -55,7 +51,6 @@ describe('formatting', () => {
       bench('react-intl', () => intl.formatMessage({ id: 'count7' }, params)),
       bench('lingui', () => lingui._('count7', params)),
       bench('paraglide', () => m.count7(params)),
-      bench('typesafe-i18n', () => LL.count7(params)),
     );
   });
 
@@ -73,10 +68,6 @@ describe('formatting', () => {
         return fresh._('plain1');
       }),
       bench('paraglide', () => createParaglide().plain1()),
-      bench('typesafe-i18n', async () => {
-        const fresh = await createTypesafe();
-        return fresh.LL.plain1();
-      }),
     );
   });
 });

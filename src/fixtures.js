@@ -15,17 +15,16 @@ const words = [
 const i18next = {};
 const icu = {};
 const paraglide = {};
-const typesafe = {};
 for (let i = 0; i < 120; i += 1) {
   const text = `Open the ${words[i % 10]} page to review item ${i}`;
-  for (const catalog of [i18next, icu, paraglide, typesafe]) {
+  for (const catalog of [i18next, icu, paraglide]) {
     catalog[`plain${i}`] = text;
   }
 }
 for (let i = 0; i < 50; i += 1) {
   const word = words[i % 10];
   i18next[`greet${i}`] = `Hello {{name}}, your ${word} is ready`;
-  for (const catalog of [icu, paraglide, typesafe]) {
+  for (const catalog of [icu, paraglide]) {
     catalog[`greet${i}`] = `Hello {name}, your ${word} is ready`;
   }
 }
@@ -45,8 +44,7 @@ for (let i = 0; i < 30; i += 1) {
       },
     },
   ];
-  typesafe[`count${i}`] = `{count} ${word} {{item|items}}`;
 }
 
 // Lingui and react-intl use `icu`.
-export const catalogs = { i18next, icu, paraglide, typesafe };
+export const catalogs = { i18next, icu, paraglide };

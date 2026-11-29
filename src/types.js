@@ -81,12 +81,6 @@ ${calls((key, params) => `i18n._('${key}'${params && `, ${params}`})`)}`,
     'usage.ts': `import { m } from '../../paraglide/out/messages.js';
 ${calls((key, params) => `m.${key}(${params})`)}`,
   },
-  'typesafe-i18n': {
-    'usage.ts': `import { i18nObject } from '../../typesafe-i18n/src/i18n/i18n-util.js';
-
-const LL = i18nObject('en');
-${calls((key, params) => `LL.${key}(${params})`)}`,
-  },
 });
 
 const tsconfig = {
@@ -99,8 +93,6 @@ const tsconfig = {
     lib: ['es2022', 'dom'],
     types: [],
     skipLibCheck: true,
-    // typesafe-i18n's util is JS with JSDoc.
-    allowJs: true,
   },
   files: ['usage.ts'],
 };
