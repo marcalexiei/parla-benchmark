@@ -22,7 +22,7 @@ const metric = ({ title, rows, key, print, up = false }) => ({
     .toSorted((a, b) => (up ? b.value - a.value : a.value - b.value)),
 });
 
-const metrics = ({ runtime, chunk, types, heap, speed, messages }) => [
+const metrics = ({ runtime, chunk, types, heap, start, speed, messages }) => [
   metric({ title: 'Runtime, gzip', rows: runtime, key: 'gzip', print: format.kb }),
   metric({
     title: `One locale, ${messages} messages, gzip`,
@@ -32,6 +32,12 @@ const metrics = ({ runtime, chunk, types, heap, speed, messages }) => [
   }),
   metric({ title: 'Type-check, 200 calls', rows: types, key: 'check', print: format.ms }),
   metric({ title: 'Heap after formatting all', rows: heap, key: 'formatted', print: format.heap }),
+  metric({
+    title: 'Start: import, load, first messages',
+    rows: start,
+    key: 'ready',
+    print: format.start,
+  }),
   ...speed.map(({ id, ...rates }) =>
     metric({
       title: id[0].toUpperCase() + id.slice(1),

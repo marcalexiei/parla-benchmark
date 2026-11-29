@@ -8,12 +8,12 @@ export const formatter = async () => {
   const intl = await create();
   return (key, params) => intl.formatMessage({ id: key }, params);
 };
-export const calls = async ({ greet, count }) => {
+export const calls = async () => {
   const intl = await create();
   return {
     plain: () => intl.formatMessage({ id: 'plain42' }),
-    interpolation: () => intl.formatMessage({ id: 'greet7' }, greet),
-    plural: () => intl.formatMessage({ id: 'count7' }, count),
+    interpolation: (params) => intl.formatMessage({ id: 'greet7' }, params),
+    plural: (params) => intl.formatMessage({ id: 'count7' }, params),
     cold: async () => {
       const fresh = await create();
       return fresh.formatMessage({ id: 'plain1' });

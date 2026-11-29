@@ -11,12 +11,12 @@ export const formatter = async () => {
   const messages = await create();
   return (key, params) => messages[key](params);
 };
-export const calls = async ({ greet, count }) => {
+export const calls = async () => {
   const messages = await create();
   return {
     plain: () => messages.plain42(),
-    interpolation: () => messages.greet7(greet),
-    plural: () => messages.count7(count),
+    interpolation: (params) => messages.greet7(params),
+    plural: (params) => messages.count7(params),
     cold: async () => {
       const fresh = await create();
       return fresh.plain1();

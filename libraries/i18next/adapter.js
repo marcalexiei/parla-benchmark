@@ -20,12 +20,12 @@ export const formatter = async () => {
   const instance = await create();
   return (key, params) => instance.t(key, params);
 };
-export const calls = async ({ greet, count }) => {
+export const calls = async () => {
   const instance = await create();
   return {
     plain: () => instance.t('plain42'),
-    interpolation: () => instance.t('greet7', greet),
-    plural: () => instance.t('count7', count),
+    interpolation: (params) => instance.t('greet7', params),
+    plural: (params) => instance.t('count7', params),
     cold: async () => {
       const fresh = await create();
       return fresh.t('plain1');

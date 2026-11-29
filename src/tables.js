@@ -17,6 +17,7 @@ export const format = {
   kb,
   heap: (bytes) => kb(bytes, 0),
   ms: (ms) => `${ms.toFixed(0)} ms`,
+  start: (ms) => `${ms.toFixed(2)} ms`,
   mb: (mb) => `${mb.toFixed(0)} MB`,
   count: String,
   perSecond,
@@ -34,9 +35,25 @@ export const columns = {
     instantiations: format.count,
   },
   heap: { loaded: format.heap, formatted: format.heap },
+  start: {
+    import: format.start,
+    load: format.start,
+    first: format.start,
+    ready: format.start,
+    large: format.start,
+  },
 };
 
-const headings = { 'chunk.min': 'raw', 'heap.formatted': 'after formatting all 200' };
+const headings = {
+  'chunk.min': 'raw',
+  'heap.formatted': 'after formatting all 200',
+  'start.first': 'first 3 messages',
+  'start.ready': 'total',
+  'start.large': 'total, counting 1,234',
+};
+
+/** Processes per library: their times vary more than the rest. */
+export const START_RUNS = 31;
 
 const table = (head, rows) =>
   [head, ['---', ...head.slice(1).map(() => '---:')], ...rows]
@@ -71,6 +88,7 @@ const titles = {
   chunk: ({ messages }) => `One locale, one namespace (${messages} messages)`,
   types: ({ typescript, runs }) => `Type-check (${typescript}, median of ${runs} runs)`,
   heap: ({ node, runs }) => `Heap (Node ${node}, median of ${runs} fresh processes)`,
+  start: ({ node }) => `Start (Node ${node}, median of ${START_RUNS} fresh processes, counting 3)`,
   speed: ({ node, platform }) => `Throughput (Node ${node}, ${platform})`,
 };
 

@@ -21,12 +21,12 @@ export const formatter = async () => {
   const icu = await create();
   return (key, params) => icu.t(key, params);
 };
-export const calls = async ({ greet, count }) => {
+export const calls = async () => {
   const icu = await create();
   return {
     plain: () => icu.t('plain42'),
-    interpolation: () => icu.t('greet7', greet),
-    plural: () => icu.t('count7', count),
+    interpolation: (params) => icu.t('greet7', params),
+    plural: (params) => icu.t('count7', params),
     cold: async () => {
       const fresh = await create();
       return fresh.t('plain1');

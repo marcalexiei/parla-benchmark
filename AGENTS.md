@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Parla vs other i18n libraries on the same 200 messages: size, speed, type-check time, heap.
+Parla vs other i18n libraries on the same 200 messages: size, speed, start, type-check time, heap.
 
 ## Rules
 
@@ -19,7 +19,7 @@ Parla vs other i18n libraries on the same 200 messages: size, speed, type-check 
 ```sh
 pnpm parla:update   # repack ../parla
 pnpm test           # same output everywhere
-pnpm bench          # size, types, memory, perf; writes results/<date>_<Parla>/
+pnpm bench          # size, types, memory, start, perf; writes results/<date>_<Parla>/
 pnpm render         # the newest run's README.md and overview.svg, and the README
 pnpm delta a b      # what changed between two runs' JSON
 pnpm lint           # oxlint, type-aware (`lint:fix`)

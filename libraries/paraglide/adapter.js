@@ -6,8 +6,8 @@ export const formatter = () => {
   const messages = m;
   return (key, params) => messages[key](params);
 };
-export const calls = ({ greet, count }) => ({
+export const calls = () => ({
   plain: () => m.plain42(),
-  interpolation: () => m.greet7(greet),
-  plural: () => m.count7(count),
+  interpolation: (params) => m.greet7(params),
+  plural: (params) => m.count7(params),
 });
