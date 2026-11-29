@@ -1,0 +1,7 @@
+# Hooks are installed by `prepare`, which pnpm runs after every install.
+pre-commit:
+  jobs:
+    # also when the code drawing them changes
+    - name: results
+      glob: '{results/latest.json,README.md,src/{overview,render,tables}.js}'
+      run: pnpm render && git add README.md results/overview.svg

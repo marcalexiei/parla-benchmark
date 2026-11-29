@@ -72,6 +72,11 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --no-frozen-lockfile
 
+      - name: README and overview match results/latest.json
+        run: |
+          pnpm render
+          git diff --exit-code -- README.md results/overview.svg
+
       - name: Format
         run: pnpm run format:check
 
@@ -91,6 +96,74 @@ jobs:
         run: pnpm memory | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Speed
+        run: pnpm perf | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Both sides on one runner, so its speed cancels out. A pull request is compared with its base;
+  # a manual run with a `ref` compares that Parla with Parla's main.
+  delta:
+    name: Delta
+    if: github.event_name == 'pull_request' || inputs.ref
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checkout base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: .base
+          persist-credentials: false
+
+      - name: Checkout Parla
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: marcalexiei/parla
+          ref: ${{ inputs.ref }}
+          path: .parla
+          persist-credentials: false
+
+      - name: Checkout Parla's main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: marcalexiei/parla
+          path: .base/.parla
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Pack Parla and install, on both sides
+        env:
+          LEFTHOOK: '0'
         run: |
-          pnpm perf
-          node src/summary.js >> "$GITHUB_STEP_SUMMARY"
+          for side in .base .; do
+            pnpm --dir "$side/.parla" install --frozen-lockfile
+            pnpm --dir "$side/.parla" pack:all
+            cp -R "$side/.parla/.packs" "$side/.packs"
+            git -C "$side/.parla" describe --always --dirty > "$side/.packs/commit"
+            pnpm --dir "$side" install --no-frozen-lockfile
+          done
+
+      - name: Measure the base
+        working-directory: .base
+        run: node src/measure.js --out="$RUNNER_TEMP/base.json"
+
+      - name: Measure the change
+        run: node src/measure.js --out="$RUNNER_TEMP/head.json"
+
+      - name: Delta
+        run: pnpm -s delta "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json" | tee -a "$GITHUB_STEP_SUMMARY"

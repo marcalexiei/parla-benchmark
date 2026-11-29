@@ -24,6 +24,9 @@ const packages = {
   'typesafe-i18n': 'typesafe-i18n',
 };
 
+/** In the tables' order. Not from `libraries.js`, which loads compiled catalogs. */
+export const libraryIds = Object.keys(packages);
+
 /** Parla's version, or its commit until it is published. */
 export const parlaVersion = () => {
   const published = json('node_modules/@parlajs/core/package.json').version;

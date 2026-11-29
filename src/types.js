@@ -3,17 +3,16 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { setup } from './compile.js';
 import { catalogs } from './fixtures.js';
 import { hasNamespaceObjects } from './parla-catalog.js';
 import { root, tmp } from './paths.js';
 import { named } from './versions.js';
 
-await setup();
-
 const projectsDir = join(tmp, 'types');
 const tsc = join(root, 'node_modules/.bin/tsc');
-const runs = 5;
+
+export const typescript = () =>
+  execFileSync(tsc, ['--version'], { encoding: 'utf8' }).trim().replace('Version', 'TypeScript');
 
 const keys = Object.keys(catalogs.icu);
 const args = (key) => {
@@ -28,8 +27,8 @@ const object = (catalog, suffix = '') =>
   `export default ${JSON.stringify(catalog, null, 2)}${suffix};\n`;
 
 // Each library typed its documented way.
-const projects = {
-  'baseline (200 string literals)': { 'usage.ts': calls((key) => `'${key}'`) },
+const projects = () => ({
+  baseline: { 'usage.ts': calls((key) => `'${key}'`) },
   parla: {
     'usage.ts': `import { createParla } from '@parlajs/core';
 import { catalog } from '../../parla/src/parla/catalog.js';
@@ -88,7 +87,7 @@ ${calls((key, params) => `m.${key}(${params})`)}`,
 const LL = i18nObject('en');
 ${calls((key, params) => `LL.${key}(${params})`)}`,
   },
-};
+});
 
 const tsconfig = {
   compilerOptions: {
@@ -121,24 +120,25 @@ const diagnostics = (dir) => {
   };
 };
 
-rmSync(projectsDir, { recursive: true, force: true });
-const version = execFileSync(tsc, ['--version'], { encoding: 'utf8' })
-  .trim()
-  .replace('Version', 'TypeScript');
-console.log(`\n## Type-check (${version}, median of ${runs} runs)\n`);
-console.log(
-  '| | check | total | memory | types | instantiations |\n|---|---:|---:|---:|---:|---:|',
-);
-for (const [name, files] of Object.entries(projects)) {
-  const dir = join(projectsDir, name.split(' ')[0]);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify(tsconfig));
-  for (const [file, contents] of Object.entries(files)) {
-    writeFileSync(join(dir, file), contents);
-  }
-  const samples = Array.from({ length: runs }, () => diagnostics(dir));
-  const med = (key) => median(samples.map((sample) => sample[key]));
-  console.log(
-    `| ${name.startsWith('baseline') ? name : named(name)} | ${med('check').toFixed(0)} ms | ${med('total').toFixed(0)} ms | ${med('memory').toFixed(0)} MB | ${med('types')} | ${med('instantiations')} |`,
-  );
+export function measureTypes(runs) {
+  rmSync(projectsDir, { recursive: true, force: true });
+  return Object.entries(projects()).map(([id, files]) => {
+    const dir = join(projectsDir, id);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify(tsconfig));
+    for (const [file, contents] of Object.entries(files)) {
+      writeFileSync(join(dir, file), contents);
+    }
+    const samples = Array.from({ length: runs }, () => diagnostics(dir));
+    const med = (key) => median(samples.map((sample) => sample[key]));
+    return {
+      id,
+      label: id === 'baseline' ? 'baseline (200 string literals)' : named(id),
+      check: med('check'),
+      total: med('total'),
+      memory: med('memory'),
+      types: med('types'),
+      instantiations: med('instantiations'),
+    };
+  });
 }
