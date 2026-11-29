@@ -9,10 +9,10 @@ import { setup } from './compile.js';
 import { catalogs } from './fixtures.js';
 import * as lingui from './lingui-catalog.js';
 import * as parla from './parla-catalog.js';
+import { root } from './paths.js';
 import * as typesafe from './typesafe-catalog.js';
 import { named, version } from './versions.js';
 
-const here = import.meta.dirname;
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} kB`;
 const sizes = (code) => ({
   min: code.length,
@@ -22,7 +22,7 @@ const sizes = (code) => ({
 
 async function bundle(contents, plugins = []) {
   const out = await build({
-    stdin: { contents, resolveDir: here, loader: 'js' },
+    stdin: { contents, resolveDir: root, loader: 'js' },
     plugins,
     bundle: true,
     minify: true,

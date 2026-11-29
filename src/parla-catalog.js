@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { catalogs } from './fixtures.js';
+import { tmp } from './paths.js';
 
-const dir = join(import.meta.dirname, '.tmp/parla');
+const dir = join(tmp, 'parla');
 export const chunkPath = join(dir, 'src/parla/messages/en/app.js');
 // Parla since namespace objects writes one module per namespace; before, `load` took names.
 const appModule = join(dir, 'src/parla/namespaces/app.js');

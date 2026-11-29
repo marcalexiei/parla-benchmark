@@ -23,7 +23,7 @@ const run = async (args) =>
   });
 
 const node = async (script) => run([process.execPath, script]);
-const tables = [await node('size.js'), await node('types.js'), await node('memory.js')];
+const tables = [await node('src/size.js'), await node('src/types.js'), await node('src/memory.js')];
 await run([
   'node_modules/.bin/vitest',
   'bench',
@@ -31,7 +31,7 @@ await run([
   '--reporter=json',
   '--outputFile.json=.tmp/bench.json',
 ]);
-tables.push(await node('summary.js'));
+tables.push(await node('src/summary.js'));
 
 const now = new Date().toISOString();
 const id = `${now.slice(0, 10)}_${parlaVersion()}`;

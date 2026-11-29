@@ -1,6 +1,6 @@
 # parla-benchmark
 
-[Parla](https://github.com/marcalexiei/parla) vs i18next, i18next-icu, react-intl, Lingui, Paraglide and typesafe-i18n: size, speed, type-check time, heap. Same 200 messages for all (`fixtures.js`).
+[Parla](https://github.com/marcalexiei/parla) vs i18next, i18next-icu, react-intl, Lingui, Paraglide and typesafe-i18n: size, speed, type-check time, heap. Same 200 messages for all (`src/fixtures.js`).
 
 ```sh
 pnpm parla:update   # pack ../parla into .packs/
@@ -12,7 +12,7 @@ CI runs it against Parla's `main` and writes the tables to the job summary. A ma
 
 Workarounds:
 
-- Lingui, Paraglide and typesafe-i18n compile under `.tmp/`, like Parla (`*-catalog.js`).
+- Lingui, Paraglide and typesafe-i18n compile under `.tmp/`, like Parla (`src/*-catalog.js`).
 - Paraglide's plugin loads from `node_modules`, not a CDN.
 - typesafe-i18n runs through its `importer` API: its CLI needs `ts.createProgram`, gone in TypeScript 7.
 - typesafe-i18n's `LL` Proxy answers `then`, so async factories return `{ LL }`.

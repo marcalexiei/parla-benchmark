@@ -1,9 +1,11 @@
 // Throughput table from .tmp/bench.json.
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
+import { tmp } from './paths.js';
 import { named } from './versions.js';
 
-const report = JSON.parse(readFileSync('.tmp/bench.json', 'utf8'));
+const report = JSON.parse(readFileSync(join(tmp, 'bench.json'), 'utf8'));
 const libraries = [
   'parla',
   'i18next',

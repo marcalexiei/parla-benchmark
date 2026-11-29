@@ -4,8 +4,9 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { catalogs } from './fixtures.js';
+import { tmp } from './paths.js';
 
-const dir = join(import.meta.dirname, '.tmp/paraglide');
+const dir = join(tmp, 'paraglide');
 export const outdir = join(dir, 'out');
 export const outUrl = (file) => pathToFileURL(join(outdir, file)).href;
 

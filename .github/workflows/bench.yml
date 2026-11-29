@@ -93,4 +93,4 @@ jobs:
       - name: Speed
         run: |
           pnpm perf
-          node summary.js >> "$GITHUB_STEP_SUMMARY"
+          node src/summary.js >> "$GITHUB_STEP_SUMMARY"

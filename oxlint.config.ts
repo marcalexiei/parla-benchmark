@@ -41,11 +41,11 @@ export default defineConfig({
   overrides: [
     {
       // Each library module and compile step exports the same names, so each is read as one adapter.
-      files: ['libraries.js', 'compile.js', 'size.js'],
+      files: ['src/{libraries,compile,size}.js'],
       rules: { 'import/no-namespace': 'off' },
     },
     {
-      files: ['*.{spec,bench}.js'],
+      files: ['src/*.{spec,bench}.js'],
       ...vitestConfig,
       // Enabling `jest` alongside `vitest` reports every shared rule twice.
       plugins: ['vitest'],
@@ -57,7 +57,7 @@ export default defineConfig({
     },
     {
       // A bench measures; `formatting.spec.js` asserts the output.
-      files: ['*.bench.js'],
+      files: ['src/*.bench.js'],
       plugins: ['vitest'],
       rules: { 'vitest/expect-expect': 'off' },
     },

@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { catalogs } from './fixtures.js';
+import { tmp } from './paths.js';
 
-const dir = join(import.meta.dirname, '.tmp/lingui');
+const dir = join(tmp, 'lingui');
 export const compiledPath = join(dir, 'en.js');
 export const compiledUrl = pathToFileURL(compiledPath).href;
 

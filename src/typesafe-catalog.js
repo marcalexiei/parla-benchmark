@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { catalogs } from './fixtures.js';
+import { tmp } from './paths.js';
 
-const dir = join(import.meta.dirname, '.tmp/typesafe-i18n');
+const dir = join(tmp, 'typesafe-i18n');
 export const outdir = join(dir, 'src/i18n');
 export const outUrl = (file) => pathToFileURL(join(outdir, file)).href;
 

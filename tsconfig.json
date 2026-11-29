@@ -8,5 +8,5 @@
     "strict": true,
     "types": ["node"]
   },
-  "include": ["*.js", "*.ts", "libraries"]
+  "include": ["*.js", "*.ts", "src"]
 }

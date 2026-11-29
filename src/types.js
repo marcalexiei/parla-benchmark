@@ -6,13 +6,13 @@ import { join } from 'node:path';
 import { setup } from './compile.js';
 import { catalogs } from './fixtures.js';
 import { hasNamespaceObjects } from './parla-catalog.js';
+import { root, tmp } from './paths.js';
 import { named } from './versions.js';
 
 await setup();
 
-const here = import.meta.dirname;
-const root = join(here, '.tmp/types');
-const tsc = join(here, 'node_modules/.bin/tsc');
+const projectsDir = join(tmp, 'types');
+const tsc = join(root, 'node_modules/.bin/tsc');
 const runs = 5;
 
 const keys = Object.keys(catalogs.icu);
@@ -121,7 +121,7 @@ const diagnostics = (dir) => {
   };
 };
 
-rmSync(root, { recursive: true, force: true });
+rmSync(projectsDir, { recursive: true, force: true });
 const version = execFileSync(tsc, ['--version'], { encoding: 'utf8' })
   .trim()
   .replace('Version', 'TypeScript');
@@ -130,7 +130,7 @@ console.log(
   '| | check | total | memory | types | instantiations |\n|---|---:|---:|---:|---:|---:|',
 );
 for (const [name, files] of Object.entries(projects)) {
-  const dir = join(root, name.split(' ')[0]);
+  const dir = join(projectsDir, name.split(' ')[0]);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify(tsconfig));
   for (const [file, contents] of Object.entries(files)) {

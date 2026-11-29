@@ -2,11 +2,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const here = import.meta.dirname;
-const json = (path) => JSON.parse(readFileSync(join(here, path), 'utf8'));
+import { root } from './paths.js';
+
+const json = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
 // Parla packs are all 0.0.0; the commit tells runs apart.
-const hash = existsSync(join(here, '.packs/commit'))
-  ? readFileSync(join(here, '.packs/commit'), 'utf8').trim()
+const hash = existsSync(join(root, '.packs/commit'))
+  ? readFileSync(join(root, '.packs/commit'), 'utf8').trim()
   : '';
 const commit = hash && ` (${hash})`;
 
