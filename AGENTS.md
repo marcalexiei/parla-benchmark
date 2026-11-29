@@ -5,7 +5,7 @@ Parla vs other i18n libraries on the same 200 messages: size, speed, start, type
 ## Rules
 
 - **Parla comes from `.packs/`**, refreshed by `pnpm parla:update`; CI packs `main`, or a manual run's `ref`, from `.parla/`.
-- **Each library is a workspace**, `libraries/<id>/`: its dependencies, `library.js` (compile step, size and types entries) and `adapter.js` (`formatter`, `calls`). The harness is `src/`; the root holds configs, `README.md` and `results/`.
+- **Each library is a workspace**, `libraries/<id>/`: its dependencies, `library.js` (compile step, size and types entries) and `adapter.js` (`formatter`, `calls`). `variants` adds other typings' rows. The harness is `src/`; the root holds configs, `README.md` and `results/`.
 - **A library counts only once `formatting.spec.js` passes for it.**
 - **A new library is a folder and a line** in `libraryIds` (`src/versions.js`), and its syntax in `src/fixtures.js` unless it is ICU. `benchmark` in its `package.json` names the package whose version it shows.
 - **Each library runs as its docs say to ship it**: no setup that costs it what a documented option saves. The README's Setup table says which.

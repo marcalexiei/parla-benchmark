@@ -18,10 +18,12 @@ export const chunk = {
   file: './.tmp/en.json',
 };
 
-export const types = ({ calls, object }) => ({
-  // `as const` lets i18next infer params.
-  'resources.ts': object(catalogs.i18next, ' as const'),
-  'usage.ts': `import i18next from 'i18next';
+const typed =
+  (options, call) =>
+  ({ calls, object }) => ({
+    // `as const` lets i18next infer params.
+    'resources.ts': object(catalogs.i18next, ' as const'),
+    'usage.ts': `import i18next from 'i18next';
 import type resources from './resources.js';
 
 declare module 'i18next' {
@@ -29,7 +31,15 @@ declare module 'i18next' {
     resources: { translation: typeof resources };
     keySeparator: false;
     nsSeparator: false;
+    ${options}
   }
 }
-${calls((key, params) => `i18next.t('${key}'${params && `, ${params}`})`)}`,
-});
+${calls((key, params) => `i18next.t(${call(key)}${params && `, ${params}`})`)}`,
+  });
+
+export const types = typed('', (key) => `'${key}'`);
+
+// 'optimize' takes exact keys, which a plural's `_one` and `_other` are not.
+export const variants = {
+  selector: typed('enableSelector: true;', (key) => `($) => $.${key}`),
+};

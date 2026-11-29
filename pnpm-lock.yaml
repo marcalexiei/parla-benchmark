@@ -1343,7 +1343,7 @@ packages:
     os: [win32]
 
   '@parlajs/compiler@file:.packs/parlajs-compiler-0.0.0.tgz':
-    resolution: {integrity: sha512-ob3fAgr726zulz2OQ2c/qEyLK0Os8SNfC39IyK4jfLwhq7uUz7Zvr4dREWbU9CRsN/5KyAIJpUKXDAcvn3yeDg==, tarball: file:.packs/parlajs-compiler-0.0.0.tgz}
+    resolution: {integrity: sha512-92eh5WsIR63LhcfMBmsl3IS8k2xFc5xgTG+O+tELiF/Fc/T9g7iXpDlvbckc86ejGQMpJDjffG+6f43NwLtKKQ==, tarball: file:.packs/parlajs-compiler-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     hasBin: true
@@ -1354,12 +1354,12 @@ packages:
         optional: true
 
   '@parlajs/core@file:.packs/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-pp/3PFFQ9NLaYs+Ndq8MjTM29QKMG+mweF7BOabiK851thWmaS4Hjj8ievHxGH3u/ziCCv8UORSsqfQF7XlNXQ==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
+    resolution: {integrity: sha512-2nY7dabTsLW5K1tJWTMACLO0JBObO1x89eUGwbCxw7DMbGkPQRIdOnpvYUUzjvfyTm7e+PfT0g1L5noPJZjB1w==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
 
   '@parlajs/format-icu@file:.packs/parlajs-format-icu-0.0.0.tgz':
-    resolution: {integrity: sha512-XJV62frAUt571aJtNoBGCauWdoeDN9gVjZfHh8f1VJ/IFvouL8kYuBXhlodQFyKYBAZH3vLhxwo6UuUQZPRexg==, tarball: file:.packs/parlajs-format-icu-0.0.0.tgz}
+    resolution: {integrity: sha512-ghGwVE/2PkFn5L0umJ5y/WAVpu9shDNHp/CPoDowt3ILPs5WFesZs9kOJvgUO2vqSP3cd7+DEzMi+1/WN7Bemw==, tarball: file:.packs/parlajs-format-icu-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
 
@@ -1369,7 +1369,7 @@ packages:
     engines: {node: ^24 || >=26}
 
   '@parlajs/react@file:.packs/parlajs-react-0.0.0.tgz':
-    resolution: {integrity: sha512-7nS08kDtaVN8NzJkOjNedOc8eALMU1Nzp2pQ54AnYnXAN9DA3yFUP5FRj/m/Y12zCcY+l9JMYCMeEikSClHXKA==, tarball: file:.packs/parlajs-react-0.0.0.tgz}
+    resolution: {integrity: sha512-l1SVwapWngRO4zZk+9GAQFdFrng4yfYrDNUYrX5B9Jmge5O3LKm30k/Vt5T5OK5dgUehMdHjeOR1khwTc1fQsQ==, tarball: file:.packs/parlajs-react-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     peerDependencies:
@@ -3199,6 +3199,7 @@ snapshots:
   '@parlajs/format-icu@file:.packs/parlajs-format-icu-0.0.0.tgz':
     dependencies:
       '@messageformat/icu-messageformat-1': 0.13.0
+      '@messageformat/number-skeleton': 2.0.0-0
       '@messageformat/parser': 5.2.0
       messageformat: 4.1.0
 

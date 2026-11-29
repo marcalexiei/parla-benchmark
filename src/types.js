@@ -33,12 +33,20 @@ const projects = () => [
     dir: join(tmp, 'types'),
     files: { 'usage.ts': calls((key) => `'${key}'`) },
   },
-  ...Object.entries(libraries).map(([id, { types }]) => ({
-    id,
-    label: named(id),
-    dir: join(libraryDir(id), '.tmp/types'),
-    files: types({ calls, object, keys }),
-  })),
+  ...Object.entries(libraries).flatMap(([id, { types, variants = {} }]) => [
+    {
+      id,
+      label: named(id),
+      dir: join(libraryDir(id), '.tmp/types'),
+      files: types({ calls, object, keys }),
+    },
+    ...Object.entries(variants).map(([name, variant]) => ({
+      id: `${id} ${name}`,
+      label: `${named(id)}, ${name} API`,
+      dir: join(libraryDir(id), `.tmp/types-${name}`),
+      files: variant({ calls, object, keys }),
+    })),
+  ]),
 ];
 
 const tsconfig = {

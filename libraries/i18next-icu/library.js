@@ -20,10 +20,12 @@ export const chunk = {
   file: './.tmp/en.json',
 };
 
-export const types = ({ calls, object }) => ({
-  // `as const` lets i18next infer params.
-  'resources.ts': object(catalogs.icu, ' as const'),
-  'usage.ts': `import i18next from 'i18next';
+const typed =
+  (options, call) =>
+  ({ calls, object }) => ({
+    // `as const` lets i18next infer params.
+    'resources.ts': object(catalogs.icu, ' as const'),
+    'usage.ts': `import i18next from 'i18next';
 import type resources from './resources.js';
 
 declare module 'i18next' {
@@ -32,7 +34,15 @@ declare module 'i18next' {
     keySeparator: false;
     nsSeparator: false;
     parseInterpolation: 'icu';
+    ${options}
   }
 }
-${calls((key, params) => `i18next.t('${key}'${params && `, ${params}`})`)}`,
-});
+${calls((key, params) => `i18next.t(${call(key)}${params && `, ${params}`})`)}`,
+  });
+
+export const types = typed('', (key) => `'${key}'`);
+
+// Lighter than `true`, and exact keys are all there are: ICU holds the plural in the message.
+export const variants = {
+  selector: typed("enableSelector: 'optimize';", (key) => `($) => $.${key}`),
+};
