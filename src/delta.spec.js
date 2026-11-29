@@ -14,7 +14,7 @@ const run = ({ gzip = 1024, check = 100, hz = 1e6, speed = {}, parla = 'aaa' } =
 describe(delta, () => {
   it('reports nothing for equal runs, or timings within noise', () => {
     expect(delta(run(), run())).toContain('No change');
-    expect(delta(run(), run({ check: 109, hz: 0.85e6 }))).toContain('No change');
+    expect(delta(run(), run({ check: 125, hz: 0.85e6 }))).toContain('No change');
     // 50%, but 1 ms of rounding
     expect(delta(run({ check: 2 }), run({ check: 3 }))).toContain('No change');
   });

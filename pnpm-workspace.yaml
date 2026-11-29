@@ -1,3 +1,6 @@
+packages:
+  - libraries/*
+
 # Parla is not on npm yet: `pnpm parla:update` packs ../parla into .packs/.
 overrides:
   '@parlajs/core': file:.packs/parlajs-core-0.0.0.tgz

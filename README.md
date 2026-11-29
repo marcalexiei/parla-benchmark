@@ -1,6 +1,6 @@
 # parla-benchmark
 
-[Parla](https://github.com/marcalexiei/parla) vs i18next, i18next-icu, react-intl, Lingui and Paraglide: size, speed, type-check time, heap. Same 200 messages for all (`src/fixtures.js`).
+[Parla](https://github.com/marcalexiei/parla) vs i18next, i18next-icu, react-intl, Lingui and Paraglide: size, speed, type-check time, heap. Same 200 messages for all (`src/fixtures.js`), one workspace per library (`libraries/`).
 
 ```sh
 pnpm parla:update   # pack ../parla into .packs/
@@ -14,7 +14,7 @@ CI runs it against Parla's `main` and writes the tables to the job summary. A ma
 
 Workarounds:
 
-- Lingui and Paraglide compile under `.tmp/`, like Parla (`src/*-catalog.js`).
+- Lingui and Paraglide compile under their `.tmp/`, like Parla (`setup` in `libraries/*/library.js`).
 - Paraglide's plugin loads from `node_modules`, not a CDN.
 
 ## Results
@@ -25,7 +25,7 @@ Built from [`results/latest.json`](results/latest.json); earlier runs are in [`r
 
 ![Bar charts of each metric below, per library](results/overview.svg)
 
-2026-11-29 07:25 UTC, Apple M3, darwin-arm64. Ratios are against Parla.
+2026-11-29 07:30 UTC, Apple M3, darwin-arm64. Ratios are against Parla.
 
 Versions: @inlang/paraglide-js 3.2.2, @inlang/plugin-message-format 4.6.2, @lingui/cli 6.12.0, @lingui/core 6.12.0, @lingui/react 6.12.0, @marcalexiei/oxfmt-config 2.0.1, @marcalexiei/oxlint-config 1.10.0, @parlajs/compiler 0.0.0 (33942bd), @parlajs/core 0.0.0 (33942bd), @parlajs/react 0.0.0 (33942bd), @types/node 26.6.7, esbuild 0.28.2, i18next 27.2.7, i18next-icu 2.7.1, intl-messageformat 12.2.1, lefthook 2.2.1, oxfmt 0.80.0, oxlint 1.95.0, oxlint-tsgolint 7.0.2008, react 19.3.1, react-dom 19.3.1, react-i18next 18.0.3, react-intl 12.2.1, typescript 7.0.2, vitest 5.1.1.
 
@@ -54,32 +54,32 @@ Versions: @inlang/paraglide-js 3.2.2, @inlang/plugin-message-format 4.6.2, @ling
 
 |                                | check | total | memory | types | instantiations |
 | ------------------------------ | ----: | ----: | -----: | ----: | -------------: |
-| baseline (200 string literals) |  0 ms | 18 ms |  24 MB |   945 |              1 |
-| parla 0.0.0 (33942bd)          |  1 ms | 19 ms |  25 MB |  1009 |            213 |
-| i18next 27.2.7                 | 62 ms | 80 ms |  49 MB | 14563 |          99639 |
-| react-intl 12.2.1              | 20 ms | 41 ms |  38 MB |  8363 |          10544 |
-| lingui 6.12.0                  |  1 ms | 19 ms |  25 MB |  1619 |              9 |
-| paraglide 3.2.2                |  2 ms | 21 ms |  27 MB |  1643 |            804 |
+| baseline (200 string literals) |  0 ms | 20 ms |  24 MB |   945 |              1 |
+| parla 0.0.0 (33942bd)          |  2 ms | 21 ms |  25 MB |  1009 |            213 |
+| i18next 27.2.7                 | 66 ms | 85 ms |  49 MB | 14563 |          99639 |
+| react-intl 12.2.1              | 20 ms | 41 ms |  39 MB |  8363 |          10544 |
+| lingui 6.12.0                  |  1 ms | 20 ms |  25 MB |  1619 |              9 |
+| paraglide 3.2.2                |  2 ms | 20 ms |  27 MB |  1643 |            804 |
 
 ### Heap (Node v26.13.1, median of 5 fresh processes)
 
 |                       |  loaded | after formatting all 200 |
 | --------------------- | ------: | -----------------------: |
-| parla 0.0.0 (33942bd) |  797 kB |                   885 kB |
-| i18next 27.2.7        |  337 kB |                   546 kB |
-| i18next-icu 2.7.1     |  759 kB |                  1658 kB |
-| react-intl 12.2.1     |  752 kB |                  1110 kB |
-| lingui 6.12.0         |  999 kB |                  1051 kB |
-| paraglide 3.2.2       | 2163 kB |                  2172 kB |
+| parla 0.0.0 (33942bd) |  358 kB |                   447 kB |
+| i18next 27.2.7        |  349 kB |                   565 kB |
+| i18next-icu 2.7.1     |  711 kB |                  1613 kB |
+| react-intl 12.2.1     |  745 kB |                  1103 kB |
+| lingui 6.12.0         |  563 kB |                   616 kB |
+| paraglide 3.2.2       | 1712 kB |                  1722 kB |
 
 ### Throughput (Node v26.13.1, darwin-arm64)
 
 |                                        | parla 0.0.0 (33942bd) |              i18next 27.2.7 |           i18next-icu 2.7.1 |           react-intl 12.2.1 |               lingui 6.12.0 |             paraglide 3.2.2 |
 | -------------------------------------- | --------------------: | --------------------------: | --------------------------: | --------------------------: | --------------------------: | --------------------------: |
-| plain string                           |               43.5M/s | 879k/s (parla 49.4× faster) | 987k/s (parla 44.0× faster) | 1.7M/s (parla 25.2× faster) | 14.2M/s (parla 3.1× faster) | 10.6M/s (parla 4.1× faster) |
-| interpolation                          |               35.5M/s | 704k/s (parla 50.4× faster) | 855k/s (parla 41.5× faster) | 1.3M/s (parla 27.2× faster) |  7.1M/s (parla 5.0× faster) |  9.4M/s (parla 3.8× faster) |
-| plural                                 |                2.8M/s |  447k/s (parla 6.4× faster) |  316k/s (parla 9.0× faster) |  444k/s (parla 6.4× faster) |  809k/s (parla 3.5× faster) |  1.5M/s (parla 1.9× faster) |
-| cold start (create + load + 1 message) |                284k/s |   77k/s (parla 3.7× faster) |   60k/s (parla 4.8× faster) |  242k/s (parla 1.2× faster) |   6k/s (parla 44.5× faster) | 7.3M/s (parla 25.8× slower) |
+| plain string                           |               38.1M/s | 890k/s (parla 42.8× faster) | 997k/s (parla 38.2× faster) | 1.7M/s (parla 22.1× faster) | 14.5M/s (parla 2.6× faster) | 11.3M/s (parla 3.4× faster) |
+| interpolation                          |               37.3M/s | 720k/s (parla 51.7× faster) | 878k/s (parla 42.5× faster) | 1.3M/s (parla 29.6× faster) |  7.1M/s (parla 5.2× faster) | 10.4M/s (parla 3.6× faster) |
+| plural                                 |                2.8M/s |  466k/s (parla 6.0× faster) |  310k/s (parla 9.0× faster) |  454k/s (parla 6.1× faster) |  853k/s (parla 3.3× faster) |  1.5M/s (parla 1.9× faster) |
+| cold start (create + load + 1 message) |                296k/s |   78k/s (parla 3.8× faster) |   63k/s (parla 4.7× faster) |  248k/s (parla 1.2× faster) |   7k/s (parla 42.8× faster) | 7.2M/s (parla 24.2× slower) |
 
 <!-- /results -->
 

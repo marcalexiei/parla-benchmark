@@ -1,5 +1,10 @@
-// Heap after loading one library, then after formatting everything.
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
 import { catalogs } from './fixtures.js';
+import { root } from './paths.js';
+
+// Heap after loading one library, then after formatting everything.
 
 const heap = () => {
   globalThis.gc();
@@ -7,8 +12,11 @@ const heap = () => {
   return process.memoryUsage().heapUsed;
 };
 
+const adapter = pathToFileURL(join(root, 'libraries', process.argv[2], 'adapter.js')).href;
+// 430 kB, else charged to every library whose adapter reads files.
+await import('node:fs');
 const before = heap();
-const { formatter } = await import(`./libraries/${process.argv[2]}.js`);
+const { formatter } = await import(adapter);
 const format = await formatter();
 const loaded = heap() - before;
 for (const key of Object.keys(catalogs.icu)) {

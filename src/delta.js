@@ -4,9 +4,9 @@ import { pathToFileURL } from 'node:url';
 
 import { columns, format } from './tables.js';
 
-/** Two runs of one Parla differ by less; speed by 14% on a quiet Mac, so more on a CI runner. */
-const NOISE = 0.1;
-const SPEED_NOISE = 0.2;
+/** Two runs of one Parla differ by less: speed by 14% on a quiet Mac, tsc's timings by 27%. */
+const NOISE = { heap: 0.1, speed: 0.2, types: 0.3 };
+const noiseOf = { check: NOISE.types, total: NOISE.types, speed: NOISE.speed };
 /** Below these, a timing's rounding exceeds `NOISE`. */
 const FLOOR = { check: 10, total: 10 };
 /** Sizes and type counts do not vary. */
@@ -22,7 +22,7 @@ const differs = (key, from, to) => {
     return from !== to;
   }
   return (
-    Math.abs(to / from - 1) > (key === 'speed' ? SPEED_NOISE : NOISE) &&
+    Math.abs(to / from - 1) > (noiseOf[key] ?? NOISE.heap) &&
     Math.abs(to - from) >= (FLOOR[key] ?? 0)
   );
 };
@@ -72,7 +72,7 @@ export function delta(base, head) {
       ]);
     }
   }
-  const note = `Sizes and type counts: any change. Timings and heap: over ${NOISE * 100}%. Speed: over ${SPEED_NOISE * 100}%.`;
+  const note = `Sizes and type counts: any change. Heap and tsc's memory: over ${NOISE.heap * 100}%. Speed: over ${NOISE.speed * 100}%. tsc's timings: over ${NOISE.types * 100}%.`;
   const title = `## Delta: Parla ${base.parla} → ${head.parla}`;
   if (rows.length === 0) {
     return `${title}\n\nNo change. ${note}`;

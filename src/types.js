@@ -4,11 +4,10 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { catalogs } from './fixtures.js';
-import { hasNamespaceObjects } from './parla-catalog.js';
+import { libraries } from './libraries.js';
 import { root, tmp } from './paths.js';
-import { named } from './versions.js';
+import { libraryDir, named } from './versions.js';
 
-const projectsDir = join(tmp, 'types');
 const tsc = join(root, 'node_modules/.bin/tsc');
 
 export const typescript = () =>
@@ -26,62 +25,23 @@ const calls = (call) =>
 const object = (catalog, suffix = '') =>
   `export default ${JSON.stringify(catalog, null, 2)}${suffix};\n`;
 
-// Each library typed its documented way.
-const projects = () => ({
-  baseline: { 'usage.ts': calls((key) => `'${key}'`) },
-  parla: {
-    'usage.ts': `import { createParla } from '@parlajs/core';
-import { catalog } from '../../parla/src/parla/catalog.js';
-${hasNamespaceObjects() ? "import { app } from '../../parla/src/parla/namespaces/app.js';\n" : ''}
-const { app: t } = await createParla({ catalog }).load([${hasNamespaceObjects() ? 'app' : "'app'"}]);
-${calls((key, params) => `t.${key}(${params})`)}`,
+// Each library typed its documented way, where its own packages resolve.
+const projects = () => [
+  {
+    id: 'baseline',
+    label: 'baseline (200 string literals)',
+    dir: join(tmp, 'types'),
+    files: { 'usage.ts': calls((key) => `'${key}'`) },
   },
-  i18next: {
-    // `as const` lets i18next infer params.
-    'resources.ts': object(catalogs.i18next, ' as const'),
-    'usage.ts': `import i18next from 'i18next';
-import type resources from './resources.js';
-
-declare module 'i18next' {
-  interface CustomTypeOptions {
-    resources: { translation: typeof resources };
-  }
-}
-${calls((key, params) => `i18next.t('${key}'${params && `, ${params}`})`)}`,
-  },
-  'react-intl': {
-    'messages.ts': object(catalogs.icu),
-    'usage.ts': `import { createIntl } from 'react-intl';
-import messages from './messages.js';
-
-declare global {
-  namespace FormatjsIntl {
-    interface Message {
-      ids: keyof typeof messages;
-    }
-  }
-}
-const intl = createIntl({ locale: 'en', messages });
-${calls((key, params) => `intl.formatMessage({ id: '${key}' }${params && `, ${params}`})`)}`,
-  },
-  lingui: {
-    'messages.ts': object(catalogs.icu),
-    'usage.ts': `import { setupI18n } from '@lingui/core';
-import type messages from './messages.js';
-
-declare module '@lingui/core' {
-  interface Register {
-    messageIds: keyof typeof messages;
-  }
-}
-const i18n = setupI18n();
-${calls((key, params) => `i18n._('${key}'${params && `, ${params}`})`)}`,
-  },
-  paraglide: {
-    'usage.ts': `import { m } from '../../paraglide/out/messages.js';
-${calls((key, params) => `m.${key}(${params})`)}`,
-  },
-});
+  ...Object.entries(libraries)
+    .filter(([, { types }]) => types)
+    .map(([id, { types }]) => ({
+      id,
+      label: named(id),
+      dir: join(libraryDir(id), '.tmp/types'),
+      files: types({ calls, object }),
+    })),
+];
 
 const tsconfig = {
   compilerOptions: {
@@ -112,10 +72,9 @@ const diagnostics = (dir) => {
   };
 };
 
-export function measureTypes(runs) {
-  rmSync(projectsDir, { recursive: true, force: true });
-  return Object.entries(projects()).map(([id, files]) => {
-    const dir = join(projectsDir, id);
+export const measureTypes = (runs) =>
+  projects().map(({ id, label, dir, files }) => {
+    rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify(tsconfig));
     for (const [file, contents] of Object.entries(files)) {
@@ -125,7 +84,7 @@ export function measureTypes(runs) {
     const med = (key) => median(samples.map((sample) => sample[key]));
     return {
       id,
-      label: id === 'baseline' ? 'baseline (200 string literals)' : named(id),
+      label,
       check: med('check'),
       total: med('total'),
       memory: med('memory'),
@@ -133,4 +92,3 @@ export function measureTypes(runs) {
       instantiations: med('instantiations'),
     };
   });
-}

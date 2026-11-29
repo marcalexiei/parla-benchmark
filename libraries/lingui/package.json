@@ -1,0 +1,12 @@
+{
+  "name": "@benchmark/lingui",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@lingui/cli": "6.12.0",
+    "@lingui/core": "6.12.0",
+    "@lingui/react": "6.12.0",
+    "react": "19.3.1"
+  },
+  "benchmark": "@lingui/core"
+}

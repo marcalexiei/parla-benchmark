@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import { catalogs } from './fixtures.js';
-import { libraries } from './libraries.js';
+import { loadAdapter } from './libraries.js';
+import { libraryIds } from './versions.js';
 
 const formatters = await Promise.all(
-  Object.entries(libraries).map(async ([name, lib]) => [name, await lib.formatter()]),
+  libraryIds.map(async (id) => {
+    const adapter = await loadAdapter(id);
+    return [id, await adapter.formatter()];
+  }),
 );
 const reference = Object.fromEntries(formatters)['i18next-icu'];
 

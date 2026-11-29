@@ -4,14 +4,14 @@ import { cpus } from 'node:os';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { setup } from './compile.js';
 import { catalogs } from './fixtures.js';
+import { setup } from './libraries.js';
 import { measureHeap } from './memory.js';
 import { measureChunk, measureRuntime } from './size.js';
 import { measureSpeed } from './speed.js';
 import { sections, tables } from './tables.js';
 import { measureTypes, typescript } from './types.js';
-import { devDependencies, libraryIds, named, parlaVersion } from './versions.js';
+import { dependencies, libraryIds, named, parlaVersion } from './versions.js';
 
 const runs = 5;
 const measures = {
@@ -40,7 +40,7 @@ const data = {
   platform: `${process.platform}-${process.arch}`,
   node: process.version,
   typescript: typescript(),
-  versions: devDependencies(),
+  versions: dependencies(),
   names: Object.fromEntries(libraryIds.map((id) => [id, named(id)])),
   messages: Object.keys(catalogs.icu).length,
   runs,

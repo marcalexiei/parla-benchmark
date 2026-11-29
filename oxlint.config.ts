@@ -40,11 +40,6 @@ export default defineConfig({
 
   overrides: [
     {
-      // Each library module and compile step exports the same names, so each is read as one adapter.
-      files: ['src/{libraries,compile,size}.js'],
-      rules: { 'import/no-namespace': 'off' },
-    },
-    {
       files: ['src/*.{spec,bench}.js'],
       ...vitestConfig,
       // Enabling `jest` alongside `vitest` reports every shared rule twice.

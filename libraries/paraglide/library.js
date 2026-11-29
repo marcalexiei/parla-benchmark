@@ -1,14 +1,11 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
-import { catalogs } from './fixtures.js';
-import { tmp } from './paths.js';
+import { catalogs } from '../../src/fixtures.js';
+import { named } from '../../src/versions.js';
 
-const dir = join(tmp, 'paraglide');
-export const outdir = join(dir, 'out');
-export const outUrl = (file) => pathToFileURL(join(outdir, file)).href;
+import { dir, outdir } from './paths.js';
 
 export async function setup() {
   const { compile } = await import('@inlang/paraglide-js');
@@ -32,10 +29,35 @@ export async function setup() {
     // The default's cookie is browser-only.
     strategy: ['globalVariable', 'baseLocale'],
     isDevelopment: 'false',
-    // For types.js.
+    // For the types project.
     emitTsDeclarations: true,
     emitGitIgnore: false,
     emitPrettierIgnore: false,
     emitReadme: false,
   });
 }
+
+export const runtime = {
+  label: `${named('paraglide')} (generated runtime, no React binding)`,
+  entry: `export { getLocale, setLocale, locales } from './.tmp/out/runtime.js'; export { plural } from './.tmp/out/registry.js';`,
+};
+
+// Counted as runtime above.
+const external = {
+  name: 'paraglide-runtime',
+  setup: (plugin) =>
+    plugin.onResolve({ filter: /\/(?:runtime|registry)\.js$/ }, (args) => ({
+      path: args.path,
+      external: true,
+    })),
+};
+
+export const chunk = {
+  label: `${named('paraglide')} message functions (minified JS)`,
+  code: ({ bundle }) => bundle(`export * as m from './.tmp/out/messages.js';`, [external]),
+};
+
+export const types = ({ calls }) => ({
+  'usage.ts': `import { m } from '../out/messages.js';
+${calls((key, params) => `m.${key}(${params})`)}`,
+});

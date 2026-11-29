@@ -1,0 +1,10 @@
+{
+  "name": "@benchmark/react-intl",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-intl": "12.2.1"
+  },
+  "benchmark": "react-intl"
+}

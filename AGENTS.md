@@ -5,11 +5,11 @@ Parla vs other i18n libraries on the same 200 messages: size, speed, type-check 
 ## Rules
 
 - **Parla comes from `.packs/`**, refreshed by `pnpm parla:update`; CI packs `main`, or a manual run's `ref`, from `.parla/`.
-- **Code lives in `src/`**; the root holds configs, `README.md` and `results/`. Paths come from `src/paths.js`.
+- **Each library is a workspace**, `libraries/<id>/`: its dependencies, `library.js` (compile step, size and types entries) and `adapter.js` (`formatter`, `calls`). The harness is `src/`; the root holds configs, `README.md` and `results/`.
 - **A library counts only once `formatting.spec.js` passes for it.**
-- **A new library goes everywhere**: `libraries/`, `libraries.js`, the benches, `size.js`, `types.js`, `versions.js`.
-- **Compile steps live in `*-catalog.js`**, write to `.tmp/`, and run via `compile.js`.
-- **Compilers load inside `setup()`**, or memory.js counts them.
+- **A new library is a folder and a line** in `libraryIds` (`src/versions.js`), and its syntax in `src/fixtures.js` unless it is ICU. `benchmark` in its `package.json` names the package whose version it shows.
+- **Compile steps are `setup` in `library.js`** and write to `libraries/<id>/.tmp/`.
+- **`adapter.js` imports no compiler and not `library.js`**, or memory.js counts them.
 - **Each library loads its own data**, so memory.js charges it there.
 - **Vitest 5 has no global `bench()`**: `test(name, async ({ bench }) => bench.compare(bench('parla', fn), …))`.
 

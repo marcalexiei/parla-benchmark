@@ -1,0 +1,12 @@
+{
+  "name": "@benchmark/i18next",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "i18next": "27.2.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "18.0.3"
+  },
+  "benchmark": "i18next"
+}
