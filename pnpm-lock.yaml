@@ -1343,7 +1343,7 @@ packages:
     os: [win32]
 
   '@parlajs/compiler@file:.packs/parlajs-compiler-0.0.0.tgz':
-    resolution: {integrity: sha512-92eh5WsIR63LhcfMBmsl3IS8k2xFc5xgTG+O+tELiF/Fc/T9g7iXpDlvbckc86ejGQMpJDjffG+6f43NwLtKKQ==, tarball: file:.packs/parlajs-compiler-0.0.0.tgz}
+    resolution: {integrity: sha512-j2w49PhLIVgY+SnQRkWsYCG21hQ0pHacwnwyOyvXUr5n9tAjuFgOsUxJAvmY4rlCrTOBJWAAus1mN9x0h4uVPA==, tarball: file:.packs/parlajs-compiler-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     hasBin: true
@@ -1354,12 +1354,12 @@ packages:
         optional: true
 
   '@parlajs/core@file:.packs/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-2nY7dabTsLW5K1tJWTMACLO0JBObO1x89eUGwbCxw7DMbGkPQRIdOnpvYUUzjvfyTm7e+PfT0g1L5noPJZjB1w==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
+    resolution: {integrity: sha512-moV0Bt7OSqegnRZQ4ppMqmFwjuKHGTZcOtKo0GQ70jst7BfIRW/O/Z142wyK1WZqUd9epAJ9vXvTphjZwdMM9w==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
 
   '@parlajs/format-icu@file:.packs/parlajs-format-icu-0.0.0.tgz':
-    resolution: {integrity: sha512-ghGwVE/2PkFn5L0umJ5y/WAVpu9shDNHp/CPoDowt3ILPs5WFesZs9kOJvgUO2vqSP3cd7+DEzMi+1/WN7Bemw==, tarball: file:.packs/parlajs-format-icu-0.0.0.tgz}
+    resolution: {integrity: sha512-sCUsqSb3n40s8sb7ZOQan2h838l5OhqFb/Cja2PcREGau2Hpwx5A5dJFqlgaTj3asERlaVHMbfnmPRQUcuUsvQ==, tarball: file:.packs/parlajs-format-icu-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
 
@@ -1369,7 +1369,7 @@ packages:
     engines: {node: ^24 || >=26}
 
   '@parlajs/react@file:.packs/parlajs-react-0.0.0.tgz':
-    resolution: {integrity: sha512-l1SVwapWngRO4zZk+9GAQFdFrng4yfYrDNUYrX5B9Jmge5O3LKm30k/Vt5T5OK5dgUehMdHjeOR1khwTc1fQsQ==, tarball: file:.packs/parlajs-react-0.0.0.tgz}
+    resolution: {integrity: sha512-BtsSTBea9HuEX2biwrAtC4ATOCu5+pC60GKjMlSswxW9d2LkgezWh13S//OhOKekT1cAw71zyim5+DzXsfdr4A==, tarball: file:.packs/parlajs-react-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     peerDependencies:
