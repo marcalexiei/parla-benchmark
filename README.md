@@ -1,6 +1,6 @@
 # parla-benchmark
 
-[Parla](https://github.com/marcalexiei/parla) vs i18next, i18next-icu, react-intl, Lingui and Paraglide: size, speed, start, type-check time, heap. Same 200 messages for all (`src/fixtures.js`), one workspace per library (`libraries/`).
+[Parla](https://github.com/parlajs/parla) vs i18next, i18next-icu, react-intl, Lingui and Paraglide: size, speed, start, type-check time, heap. Same 200 messages for all (`src/fixtures.js`), one workspace per library (`libraries/`).
 
 ```sh
 pnpm parla:update   # pack ../parla into .packs/
