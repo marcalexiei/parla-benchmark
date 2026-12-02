@@ -1343,7 +1343,7 @@ packages:
     os: [win32]
 
   '@parlajs/compiler@file:.packs/parlajs-compiler-0.0.0.tgz':
-    resolution: {integrity: sha512-MeQDj9MczDkES8FZJeD3+CpKqOxceeAeQ7kszlJB+e8Iix98Y3XAICmSkfqxKAhoI5RpBAlhCwhU900WhPEBXg==, tarball: file:.packs/parlajs-compiler-0.0.0.tgz}
+    resolution: {integrity: sha512-iHDbBzFCXLJt7Bt2rOV9z2Yqvu0dESt5WxiYlx7FZUffjrwGUJhClfFAjuQPOx/IkbUL3Woiz395TbdNv44KdA==, tarball: file:.packs/parlajs-compiler-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^22.18 || ^24 || >=26}
     hasBin: true
@@ -1354,12 +1354,12 @@ packages:
         optional: true
 
   '@parlajs/core@file:.packs/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-cXeCiHrduz3CfSc9BgJp2LbC1DrgRxp+pX8R3jyxKzFFsmelXAtGZw/9BT2NrDkI3ZCX5xyHg3BZM2uyL3vZkg==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
+    resolution: {integrity: sha512-8FY8mLm01CqM/dFh2R6QqQNt2qiYbm4C7MggB9DsM4EcUVZNIdICBkUfvw2Np9og0vepDABJgW66Vype4IJzOg==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^22.18 || ^24 || >=26}
 
   '@parlajs/format-icu@file:.packs/parlajs-format-icu-0.0.0.tgz':
-    resolution: {integrity: sha512-0vDtGTtVVzZpg/qnYNWtv/fr/7q7Y9kmqjDDoVwx86okaUyiRKQbSovPa5pzeX/5fB7gOocR8+FAbK9/HU9ggg==, tarball: file:.packs/parlajs-format-icu-0.0.0.tgz}
+    resolution: {integrity: sha512-083yV+Ji0Z4KZU4zNnRUR38Cf+mbEAFiNiwla+W28PTPCpkFNIClgUjKSAijc5duZj6dk13/Hh3NZc30ALdA+w==, tarball: file:.packs/parlajs-format-icu-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^22.18 || ^24 || >=26}
 
@@ -1369,7 +1369,7 @@ packages:
     engines: {node: ^22.18 || ^24 || >=26}
 
   '@parlajs/react@file:.packs/parlajs-react-0.0.0.tgz':
-    resolution: {integrity: sha512-WJWEg3NSi3qO5bT4BbhE4fpecqiAppfA9W3Q6588fYvfMugHUDGYlbmF+Xs+l1cSWlkexu4kIvDa1T9/lXI12Q==, tarball: file:.packs/parlajs-react-0.0.0.tgz}
+    resolution: {integrity: sha512-mJJXTfNcCHfee9QCeHnMHKpMG6sLRqRem0xkABCpUtp7fY+r6Zaa5Ec5eLkOwrPVj6wO05b4XUu5+WpUqnsMQw==, tarball: file:.packs/parlajs-react-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
