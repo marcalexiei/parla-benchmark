@@ -159,11 +159,19 @@ jobs:
           done
 
       - name: Measure the base
+        id: base
         working-directory: .base
-        run: node src/measure.js --out="$RUNNER_TEMP/base.json"
+        # A breaking change in Parla's main can leave the base unable to run it: this PR may be the fix.
+        run: |
+          if node src/measure.js --out="$RUNNER_TEMP/base.json"; then
+            echo "measured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The base cannot run Parla's main, so there is no delta"
+          fi
 
       - name: Measure the change
         run: node src/measure.js --out="$RUNNER_TEMP/head.json"
 
       - name: Delta
+        if: steps.base.outputs.measured == 'true'
         run: pnpm -s delta "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json" | tee -a "$GITHUB_STEP_SUMMARY"

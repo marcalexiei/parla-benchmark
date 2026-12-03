@@ -291,6 +291,9 @@ importers:
       '@parlajs/core':
         specifier: file:../../.packs/parlajs-core-0.0.0.tgz
         version: file:.packs/parlajs-core-0.0.0.tgz
+      '@parlajs/format-icu':
+        specifier: file:../../.packs/parlajs-format-icu-0.0.0.tgz
+        version: file:.packs/parlajs-format-icu-0.0.0.tgz
       '@parlajs/react':
         specifier: file:../../.packs/parlajs-react-0.0.0.tgz
         version: file:.packs/parlajs-react-0.0.0.tgz(react@19.3.1)

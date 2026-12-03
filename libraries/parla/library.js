@@ -12,7 +12,10 @@ export async function setup(dir) {
     locales: ['en'],
     namespaces: { app: { format: 'icu', path: 'locales/{locale}/app.json' } },
   };
-  writeFileSync(join(dir, 'parla.config.ts'), `export default ${JSON.stringify(config)};\n`);
+  writeFileSync(
+    join(dir, 'parla.config.ts'),
+    `import { icu } from '@parlajs/format-icu';\nexport default { formats: { icu }, ...${JSON.stringify(config)} };\n`,
+  );
   await build({ cwd: dir });
 }
 
