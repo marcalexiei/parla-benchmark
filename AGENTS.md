@@ -4,7 +4,8 @@ Parla vs other i18n libraries on the same 200 messages: size, speed, start, type
 
 ## Rules
 
-- **Parla comes from npm**, at the version in `libraries/parla/package.json`. `pnpm parla:update` and CI still pack a checkout into `.packs/`, which only an override in `pnpm-workspace.yaml` installs.
+- **Parla comes from npm**, at the version in `libraries/parla/package.json`, as a consumer gets it: so do CI and every committed run.
+- **`pnpm parla:update` is for local runs of an unpublished Parla**: it packs `../parla` into `.packs/` and overrides the workspace. Commit none of it; `pnpm parla:npm` goes back.
 - **Each library is a workspace**, `libraries/<id>/`: its dependencies, `library.js` (compile step, size and types entries) and `adapter.js` (`formatter`, `calls`). `variants` adds other typings' rows. The harness is `src/`; the root holds configs, `README.md` and `results/`.
 - **A library counts only once `formatting.spec.js` passes for it.**
 - **A new library is a folder and a line** in `libraryIds` (`src/versions.js`), and its syntax in `src/fixtures.js` unless it is ICU. `benchmark` in its `package.json` names the package whose version it shows.
@@ -17,7 +18,8 @@ Parla vs other i18n libraries on the same 200 messages: size, speed, start, type
 ## Commands
 
 ```sh
-pnpm parla:update   # repack ../parla
+pnpm parla:update   # local only: pack ../parla and install it
+pnpm parla:npm      # back to the published Parla
 pnpm test           # same output everywhere
 pnpm bench          # size, types, memory, start, perf; writes results/<date>_<Parla>/
 pnpm render         # the newest run's README.md and overview.svg, and the README
