@@ -181,13 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@parlajs/core': file:.packs/parlajs-core-0.0.0.tgz
-  '@parlajs/react': file:.packs/parlajs-react-0.0.0.tgz
-  '@parlajs/compiler': file:.packs/parlajs-compiler-0.0.0.tgz
-  '@parlajs/format-icu': file:.packs/parlajs-format-icu-0.0.0.tgz
-  '@parlajs/format-mf2': file:.packs/parlajs-format-mf2-0.0.0.tgz
-
 importers:
 
   .:
@@ -286,17 +279,17 @@ importers:
   libraries/parla:
     dependencies:
       '@parlajs/compiler':
-        specifier: file:../../.packs/parlajs-compiler-0.0.0.tgz
-        version: file:.packs/parlajs-compiler-0.0.0.tgz(vite@8.3.8(@types/node@26.6.7)(esbuild@0.28.2)(jiti@2.7.0))
+        specifier: 0.1.0
+        version: 0.1.0(vite@8.3.8(@types/node@26.6.7)(esbuild@0.28.2)(jiti@2.7.0))
       '@parlajs/core':
-        specifier: file:../../.packs/parlajs-core-0.0.0.tgz
-        version: file:.packs/parlajs-core-0.0.0.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@parlajs/format-icu':
-        specifier: file:../../.packs/parlajs-format-icu-0.0.0.tgz
-        version: file:.packs/parlajs-format-icu-0.0.0.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@parlajs/react':
-        specifier: file:../../.packs/parlajs-react-0.0.0.tgz
-        version: file:.packs/parlajs-react-0.0.0.tgz(react@19.3.1)
+        specifier: 0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1345,9 +1338,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@parlajs/compiler@file:.packs/parlajs-compiler-0.0.0.tgz':
-    resolution: {integrity: sha512-iHDbBzFCXLJt7Bt2rOV9z2Yqvu0dESt5WxiYlx7FZUffjrwGUJhClfFAjuQPOx/IkbUL3Woiz395TbdNv44KdA==, tarball: file:.packs/parlajs-compiler-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/compiler@0.1.0':
+    resolution: {integrity: sha512-BNggohuUKl0TRxJTrY3ChGjX05Osx5e5LP11cjXc6RV+uJTE8mwiY72c5zXF26mBF3FiTXe5C16jUeeTeY4V1g==}
     engines: {node: ^22.18 || ^24 || >=26}
     hasBin: true
     peerDependencies:
@@ -1356,26 +1348,19 @@ packages:
       vite:
         optional: true
 
-  '@parlajs/core@file:.packs/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-8FY8mLm01CqM/dFh2R6QqQNt2qiYbm4C7MggB9DsM4EcUVZNIdICBkUfvw2Np9og0vepDABJgW66Vype4IJzOg==, tarball: file:.packs/parlajs-core-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/core@0.1.0':
+    resolution: {integrity: sha512-maNnqtWhn+6SO9pwUky/V3nhLtkQI0hfJRuoITgTaH/kC2r4zmx7cw8bD+vDo1G1FhR1qvCGfwwZUZSbaZCzGQ==}
     engines: {node: ^22.18 || ^24 || >=26}
 
-  '@parlajs/format-icu@file:.packs/parlajs-format-icu-0.0.0.tgz':
-    resolution: {integrity: sha512-083yV+Ji0Z4KZU4zNnRUR38Cf+mbEAFiNiwla+W28PTPCpkFNIClgUjKSAijc5duZj6dk13/Hh3NZc30ALdA+w==, tarball: file:.packs/parlajs-format-icu-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/format-icu@0.1.0':
+    resolution: {integrity: sha512-rbr7F4x7qjFd+JpGi3o3Ab0rnuzNVHbXARk3QGeMSTRn9im9x5a5C/+VGIvvkhWNOZFTGolBvnFM5QyO7iLmPw==}
     engines: {node: ^22.18 || ^24 || >=26}
 
-  '@parlajs/format-mf2@file:.packs/parlajs-format-mf2-0.0.0.tgz':
-    resolution: {integrity: sha512-KaANB+iMNo65GtLZoB4WMizLY8UfmBMvnEyobW3ZFtb1vh1pt2dEci/TvwJjbVJcyaK1EVEr6YmlYxUTl1xkJg==, tarball: file:.packs/parlajs-format-mf2-0.0.0.tgz}
-    version: 0.0.0
-    engines: {node: ^22.18 || ^24 || >=26}
-
-  '@parlajs/react@file:.packs/parlajs-react-0.0.0.tgz':
-    resolution: {integrity: sha512-mJJXTfNcCHfee9QCeHnMHKpMG6sLRqRem0xkABCpUtp7fY+r6Zaa5Ec5eLkOwrPVj6wO05b4XUu5+WpUqnsMQw==, tarball: file:.packs/parlajs-react-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/react@0.1.0':
+    resolution: {integrity: sha512-siHDMyMBghzOddgvrEHD0riUSKaO6fjyl0Tf8/5uo+CQYYW7va3fRJig6Zun9g4wySmbQZl4UNzQBwDFoWERsQ==}
     engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
+      '@parlajs/core': ^0.1.0
       react: ^19.0.0
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
@@ -3189,30 +3174,24 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.95.0':
     optional: true
 
-  '@parlajs/compiler@file:.packs/parlajs-compiler-0.0.0.tgz(vite@8.3.8(@types/node@26.6.7)(esbuild@0.28.2)(jiti@2.7.0))':
+  '@parlajs/compiler@0.1.0(vite@8.3.8(@types/node@26.6.7)(esbuild@0.28.2)(jiti@2.7.0))':
     dependencies:
-      '@parlajs/format-icu': file:.packs/parlajs-format-icu-0.0.0.tgz
-      '@parlajs/format-mf2': file:.packs/parlajs-format-mf2-0.0.0.tgz
       messageformat: 4.1.0
     optionalDependencies:
       vite: 8.3.8(@types/node@26.6.7)(esbuild@0.28.2)(jiti@2.7.0)
 
-  '@parlajs/core@file:.packs/parlajs-core-0.0.0.tgz': {}
+  '@parlajs/core@0.1.0': {}
 
-  '@parlajs/format-icu@file:.packs/parlajs-format-icu-0.0.0.tgz':
+  '@parlajs/format-icu@0.1.0':
     dependencies:
       '@messageformat/icu-messageformat-1': 0.13.0
       '@messageformat/number-skeleton': 2.0.0-0
       '@messageformat/parser': 5.2.0
       messageformat: 4.1.0
 
-  '@parlajs/format-mf2@file:.packs/parlajs-format-mf2-0.0.0.tgz':
+  '@parlajs/react@0.1.0(@parlajs/core@0.1.0)(react@19.3.1)':
     dependencies:
-      messageformat: 4.1.0
-
-  '@parlajs/react@file:.packs/parlajs-react-0.0.0.tgz(react@19.3.1)':
-    dependencies:
-      '@parlajs/core': file:.packs/parlajs-core-0.0.0.tgz
+      '@parlajs/core': 0.1.0
       react: 19.3.1
 
   '@rolldown/binding-android-arm-eabi@1.2.19':

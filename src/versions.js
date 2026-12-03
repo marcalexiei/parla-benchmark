@@ -10,14 +10,17 @@ export const libraryIds = ['parla', 'i18next', 'i18next-icu', 'react-intl', 'lin
 export const libraryDir = (id) => join(root, 'libraries', id);
 
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
-// Parla packs are all 0.0.0; the commit tells runs apart.
+// Parla packs are all 0.0.0; the commit tells runs apart. A published version needs none.
 const hash = existsSync(join(root, '.packs/commit'))
   ? readFileSync(join(root, '.packs/commit'), 'utf8').trim()
   : '';
 const commit = hash && ` (${hash})`;
 
 const installed = (dir, pkg) => json(join(dir, 'node_modules', pkg, 'package.json')).version;
-const withCommit = (dir, pkg) => installed(dir, pkg) + (pkg.startsWith('@parlajs/') ? commit : '');
+const withCommit = (dir, pkg) => {
+  const found = installed(dir, pkg);
+  return found === '0.0.0' && pkg.startsWith('@parlajs/') ? found + commit : found;
+};
 
 /** The version of `pkg` that library `id` uses. */
 export const version = (id, pkg) => withCommit(libraryDir(id), pkg);
