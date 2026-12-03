@@ -3,14 +3,15 @@
 [Parla](https://github.com/parlajs/parla) vs i18next, i18next-icu, react-intl, Lingui and Paraglide: size, speed, start, type-check time, heap. Same 200 messages for all (`src/fixtures.js`), one workspace per library (`libraries/`).
 
 ```sh
-pnpm parla:update   # pack ../parla into .packs/
+pnpm parla:update   # local only: pack ../parla and install it instead of the published Parla
+pnpm parla:npm      # back to the published Parla
 pnpm test           # every library formats the same text
 pnpm bench          # size, types, memory, start, perf; writes results/<date>_<Parla>/ and the results below
 pnpm render         # the newest run's tables and image, and the results below (the pre-commit hook runs it)
 pnpm delta a.json b.json   # what changed between two runs' data
 ```
 
-CI runs it against Parla's `main` and writes the tables to the job summary. A manual run takes another `ref`: `gh workflow run bench.yml -f ref=<branch>`. Pull requests, and manual runs with a `ref`, also get a table of what changed against main.
+Parla is the version published on npm, as an app installs it. CI writes the tables to the job summary, and a pull request also gets a table of what changed against main.
 
 ## Setup
 

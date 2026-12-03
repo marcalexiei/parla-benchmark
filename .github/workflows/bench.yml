@@ -2,23 +2,15 @@ name: Benchmark
 
 on:
   workflow_dispatch:
-    inputs:
-      ref:
-        description: Parla branch, tag or full commit SHA (its main when empty)
-        type: string
   push:
     branches:
       - main
   pull_request:
     branches:
       - main
-  # Parla's main moves without a commit here.
-  schedule:
-    - cron: '0 6 * * 1'
 
 concurrency:
-  # by ref too, so runs of two Parla branches do not cancel each other
-  group: '${{ github.workflow }}-${{ github.head_ref || github.sha }}-${{ inputs.ref }}'
+  group: '${{ github.workflow }}-${{ github.head_ref || github.sha }}'
   cancel-in-progress: true
 
 permissions: {}
@@ -42,14 +34,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Checkout Parla
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: parlajs/parla
-          ref: ${{ inputs.ref }}
-          path: .parla
-          persist-credentials: false
-
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -59,18 +43,8 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
-      - name: Pack Parla
-        env:
-          LEFTHOOK: '0'
-        run: |
-          pnpm --dir .parla install --frozen-lockfile
-          pnpm --dir .parla pack:all
-          cp -R .parla/.packs .packs
-          git -C .parla describe --always --dirty > .packs/commit
-
-      # Not frozen: the tarballs' hashes follow Parla's main.
       - name: Install Dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: README, tables and overview match the newest run
         run: |
@@ -98,11 +72,10 @@ jobs:
       - name: Speed
         run: pnpm perf | tee -a "$GITHUB_STEP_SUMMARY"
 
-  # Both sides on one runner, so its speed cancels out. A pull request is compared with its base;
-  # a manual run with a `ref` compares that Parla with Parla's main.
+  # Both sides on one runner, so its speed cancels out.
   delta:
     name: Delta
-    if: github.event_name == 'pull_request' || inputs.ref
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
 
@@ -118,23 +91,8 @@ jobs:
       - name: Checkout base
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          ref: ${{ github.event.pull_request.base.sha }}
           path: .base
-          persist-credentials: false
-
-      - name: Checkout Parla
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: parlajs/parla
-          ref: ${{ inputs.ref }}
-          path: .parla
-          persist-credentials: false
-
-      - name: Checkout Parla's main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: parlajs/parla
-          path: .base/.parla
           persist-credentials: false
 
       - name: Install pnpm
@@ -146,27 +104,22 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
-      - name: Pack Parla and install, on both sides
+      - name: Install Dependencies
         env:
           LEFTHOOK: '0'
-        run: |
-          for side in .base .; do
-            pnpm --dir "$side/.parla" install --frozen-lockfile
-            pnpm --dir "$side/.parla" pack:all
-            cp -R "$side/.parla/.packs" "$side/.packs"
-            git -C "$side/.parla" describe --always --dirty > "$side/.packs/commit"
-            pnpm --dir "$side" install --no-frozen-lockfile
-          done
+        run: pnpm install --frozen-lockfile
 
       - name: Measure the base
         id: base
         working-directory: .base
-        # A breaking change in Parla's main can leave the base unable to run it: this PR may be the fix.
+        env:
+          LEFTHOOK: '0'
+        # A base that cannot install or run leaves no delta: this PR may be the fix.
         run: |
-          if node src/measure.js --out="$RUNNER_TEMP/base.json"; then
+          if pnpm install --frozen-lockfile && node src/measure.js --out="$RUNNER_TEMP/base.json"; then
             echo "measured=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::The base cannot run Parla's main, so there is no delta"
+            echo "::warning::The base cannot be measured, so there is no delta"
           fi
 
       - name: Measure the change
