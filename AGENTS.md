@@ -4,7 +4,7 @@ Parla vs other i18n libraries on the same 200 messages: size, speed, start, type
 
 ## Rules
 
-- **Parla comes from `.packs/`**, refreshed by `pnpm parla:update`; CI packs `main`, or a manual run's `ref`, from `.parla/`.
+- **Parla comes from npm**, at the version in `libraries/parla/package.json`. `pnpm parla:update` and CI still pack a checkout into `.packs/`, which only an override in `pnpm-workspace.yaml` installs.
 - **Each library is a workspace**, `libraries/<id>/`: its dependencies, `library.js` (compile step, size and types entries) and `adapter.js` (`formatter`, `calls`). `variants` adds other typings' rows. The harness is `src/`; the root holds configs, `README.md` and `results/`.
 - **A library counts only once `formatting.spec.js` passes for it.**
 - **A new library is a folder and a line** in `libraryIds` (`src/versions.js`), and its syntax in `src/fixtures.js` unless it is ICU. `benchmark` in its `package.json` names the package whose version it shows.
@@ -35,4 +35,4 @@ pnpm format         # oxfmt (`format:check` in CI)
 - **Commits: one-line conventional subject**, no body, no co-author.
 - **Keep `bench.yml` green.**
 - **A run is `results/<UTC date>_<Parla version>/`**, the commit until Parla is published: `results.json`, written only by `pnpm bench`, and the `README.md` and `overview.svg` drawn from it. `pnpm render` draws the newest, which the README shows; the pre-commit hook and CI keep them in step. Other versions go in the page: as a name they'd pass the 255-byte limit.
-- **Parla's commit is in `.packs/commit`**, since every pack is 0.0.0.
+- **A pack's commit is in `.packs/commit`**, since every pack is 0.0.0; a published version shows none.

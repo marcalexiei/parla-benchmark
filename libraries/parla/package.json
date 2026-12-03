@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@parlajs/compiler": "0.0.0",
-    "@parlajs/core": "0.0.0",
-    "@parlajs/format-icu": "0.0.0",
-    "@parlajs/react": "0.0.0",
+    "@parlajs/compiler": "0.1.0",
+    "@parlajs/core": "0.1.0",
+    "@parlajs/format-icu": "0.1.0",
+    "@parlajs/react": "0.1.0",
     "react": "19.3.1"
   },
   "benchmark": "@parlajs/core"
