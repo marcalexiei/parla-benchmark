@@ -16,7 +16,14 @@ export async function setup(dir) {
     join(dir, 'parla.config.ts'),
     `import { icu } from '@parlajs/format-icu';\nexport default { formats: { icu }, ...${JSON.stringify(config)} };\n`,
   );
-  await build({ cwd: dir });
+  const { diagnostics } = await build({ cwd: dir });
+  // A build with errors leaves messages out, and a smaller chunk would be measured.
+  const errors = diagnostics.filter((diagnostic) => diagnostic.level === 'error');
+  if (errors.length > 0) {
+    throw new Error(
+      `parla build: ${errors.map((error) => `${error.code} ${error.message}`).join('; ')}`,
+    );
+  }
 }
 
 export const runtime = {
