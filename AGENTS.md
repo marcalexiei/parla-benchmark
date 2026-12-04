@@ -35,6 +35,6 @@ pnpm format         # oxfmt (`format:check` in CI)
 - **Comments: one line, the reason.**
 - **Each oxlint override carries its reason in `oxlint.config.ts`**; an inline disable, after `--`.
 - **Commits: one-line conventional subject**, no body, no co-author.
-- **Keep `bench.yml` green.**
+- **Keep `ci.yml` and `bench.yml` green.**
 - **A run is `results/<UTC date>_<Parla version>/`**, the commit until Parla is published: `results.json`, written only by `pnpm bench`, and the `README.md` and `overview.svg` drawn from it. `pnpm render` draws the newest, which the README shows; the pre-commit hook and CI keep them in step. Other versions go in the page: as a name they'd pass the 255-byte limit.
 - **A pack's commit is in `.packs/commit`**, since every pack is 0.0.0; a published version shows none.
