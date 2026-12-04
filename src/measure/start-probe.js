@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 
-import { adapterPath } from './paths.js';
+import { adapterPath } from '../paths.js';
 
 // One library's first import, load and messages, in ms.
 

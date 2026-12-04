@@ -3,10 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { catalogs } from './fixtures.js';
-import { libraries } from './libraries.js';
-import { root, tmp } from './paths.js';
-import { libraryDir, named } from './versions.js';
+import { catalogs } from '../fixtures.js';
+import { libraries } from '../libraries.js';
+import { root, tmp } from '../paths.js';
+import { libraryDir, named } from '../versions.js';
 
 const tsc = join(root, 'node_modules/.bin/tsc');
 

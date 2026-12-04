@@ -1,4 +1,4 @@
-// `node src/delta.js base.json head.json`: what changed between two runs, as markdown.
+// `node src/report/delta.js base.json head.json`: what changed between two runs, as markdown.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 

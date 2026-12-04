@@ -6,7 +6,7 @@ Parla vs other i18n libraries on the same 200 messages: size, speed, start, type
 
 - **Parla comes from npm**, at the version in `libraries/parla/package.json`, as a consumer gets it: so do CI and every committed run.
 - **`pnpm parla:update` is for local runs of an unpublished Parla**: it packs `../parla` into `.packs/` and overrides the workspace. Commit none of it; `pnpm parla:npm` goes back.
-- **Each library is a workspace**, `libraries/<id>/`: its dependencies, `library.js` (compile step, size and types entries) and `adapter.js` (`formatter`, `calls`). `variants` adds other typings' rows. The harness is `src/`; the root holds configs, `README.md` and `results/`.
+- **Each library is a workspace**, `libraries/<id>/`: its dependencies, `library.js` (compile step, size and types entries) and `adapter.js` (`formatter`, `calls`). `variants` adds other typings' rows. The harness is `src/`: `measure/` takes the numbers, `report/` draws them as tables, images and deltas, and the rest of `src/` is what both share; the root holds configs, `README.md` and `results/`.
 - **A library counts only once `formatting.spec.js` passes for it.**
 - **A new library is a folder and a line** in `libraryIds` (`src/versions.js`), and its syntax in `src/fixtures.js` unless it is ICU. `benchmark` in its `package.json` names the package whose version it shows.
 - **Each library runs as its docs say to ship it**: no setup that costs it what a documented option saves. The README's Setup table says which.
@@ -35,6 +35,6 @@ pnpm format         # oxfmt (`format:check` in CI)
 - **Comments: one line, the reason.**
 - **Each oxlint override carries its reason in `oxlint.config.ts`**; an inline disable, after `--`.
 - **Commits: one-line conventional subject**, no body, no co-author.
-- **Keep `bench.yml` green.**
+- **Keep `ci.yml` and `bench.yml` green.**
 - **A run is `results/<UTC date>_<Parla version>/`**, the commit until Parla is published: `results.json`, written only by `pnpm bench`, and the `README.md` and `overview.svg` drawn from it. `pnpm render` draws the newest, which the README shows; the pre-commit hook and CI keep them in step. Other versions go in the page: as a name they'd pass the 255-byte limit.
 - **A pack's commit is in `.packs/commit`**, since every pack is 0.0.0; a published version shows none.

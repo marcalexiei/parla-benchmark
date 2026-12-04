@@ -1,7 +1,7 @@
 // Each library's start, one process each, taking turns so a busy moment slows them all.
 import { execFileSync } from 'node:child_process';
 
-import { libraryIds, named } from './versions.js';
+import { libraryIds, named } from '../versions.js';
 
 const median = (xs) => xs.toSorted((a, b) => a - b)[Math.floor(xs.length / 2)];
 const probe = (id, count) =>

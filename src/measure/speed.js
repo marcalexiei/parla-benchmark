@@ -3,8 +3,9 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { root, tmp } from '../paths.js';
+
 import { BATCH } from './batch.js';
-import { root, tmp } from './paths.js';
 
 export function measureSpeed() {
   const out = join(tmp, 'bench.json');

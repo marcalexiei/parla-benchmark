@@ -1,8 +1,9 @@
 import { describe, it } from 'vitest';
 
+import { loadAdapter } from '../libraries.js';
+import { libraryIds } from '../versions.js';
+
 import { BATCH, batched } from './batch.js';
-import { loadAdapter } from './libraries.js';
-import { libraryIds } from './versions.js';
 
 // Varied: V8 moves a call with constant params out of the loop.
 const each = (make) => Array.from({ length: BATCH }, (_unused, index) => make(index));

@@ -46,20 +46,6 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: README, tables and overview match the newest run
-        run: |
-          pnpm render
-          git diff --exit-code -- README.md results
-
-      - name: Format
-        run: pnpm run format:check
-
-      - name: Lint
-        run: pnpm run lint:ci
-
-      - name: Check every library formats alike
-        run: pnpm test
-
       - name: Size
         run: pnpm size | tee -a "$GITHUB_STEP_SUMMARY"
 
@@ -116,14 +102,14 @@ jobs:
           LEFTHOOK: '0'
         # A base that cannot install or run leaves no delta: this PR may be the fix.
         run: |
-          if pnpm install --frozen-lockfile && node src/measure.js --out="$RUNNER_TEMP/base.json"; then
+          if pnpm install --frozen-lockfile && node src/measure/measure.js --out="$RUNNER_TEMP/base.json"; then
             echo "measured=true" >> "$GITHUB_OUTPUT"
           else
             echo "::warning::The base cannot be measured, so there is no delta"
           fi
 
       - name: Measure the change
-        run: node src/measure.js --out="$RUNNER_TEMP/head.json"
+        run: node src/measure/measure.js --out="$RUNNER_TEMP/head.json"
 
       - name: Delta
         if: steps.base.outputs.measured == 'true'

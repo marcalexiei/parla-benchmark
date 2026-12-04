@@ -1,7 +1,7 @@
 import { pathToFileURL } from 'node:url';
 
-import { catalogs } from './fixtures.js';
-import { adapterPath } from './paths.js';
+import { catalogs } from '../fixtures.js';
+import { adapterPath } from '../paths.js';
 
 // Heap after loading one library, then after formatting everything.
 

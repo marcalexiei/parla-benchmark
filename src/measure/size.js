@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 
-import { bundle } from './build.js';
-import { libraries } from './libraries.js';
-import { libraryDir } from './versions.js';
+import { bundle } from '../build.js';
+import { libraries } from '../libraries.js';
+import { libraryDir } from '../versions.js';
 
 const sizes = (code) => ({
   min: code.length,

@@ -3,9 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { root } from '../paths.js';
+import { DATA, latestRun, resultsDir } from '../results.js';
+
 import { overview } from './overview.js';
-import { root } from './paths.js';
-import { DATA, latestRun, resultsDir } from './results.js';
 import { report } from './tables.js';
 
 const { id, data } = latestRun();

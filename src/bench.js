@@ -11,10 +11,10 @@ const next = join(tmp, DATA);
 const node = (script, ...args) =>
   execFileSync(process.execPath, [join(root, 'src', script), ...args], { stdio: 'inherit' });
 
-node('measure.js', `--out=${next}`);
+node('measure/measure.js', `--out=${next}`);
 
 const dir = join(resultsDir, runId(readRun(next)));
 mkdirSync(dir, { recursive: true });
 renameSync(next, join(dir, DATA));
 execFileSync(join(root, 'node_modules/.bin/oxfmt'), [join(dir, DATA)], { cwd: root });
-node('render.js');
+node('report/render.js');
