@@ -1,18 +1,19 @@
-// `node src/measure.js [--out=file] [section…]`: prints tables, and writes the data to `file`.
+// `node src/measure/measure.js [--out=file] [section…]`: prints tables, and writes the data to `file`.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { catalogs } from './fixtures.js';
-import { setup } from './libraries.js';
+import { catalogs } from '../fixtures.js';
+import { setup } from '../libraries.js';
+import { sections, START_RUNS, tables } from '../report/tables.js';
+import { dependencies, libraryIds, named, parlaVersion } from '../versions.js';
+
 import { measureHeap } from './memory.js';
 import { measureChunk, measureRuntime } from './size.js';
 import { measureSpeed } from './speed.js';
 import { measureStart } from './start.js';
-import { sections, START_RUNS, tables } from './tables.js';
 import { measureTypes, typescript } from './types.js';
-import { dependencies, libraryIds, named, parlaVersion } from './versions.js';
 
 const runs = 5;
 const measures = {

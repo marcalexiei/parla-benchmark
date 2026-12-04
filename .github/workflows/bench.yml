@@ -116,14 +116,14 @@ jobs:
           LEFTHOOK: '0'
         # A base that cannot install or run leaves no delta: this PR may be the fix.
         run: |
-          if pnpm install --frozen-lockfile && node src/measure.js --out="$RUNNER_TEMP/base.json"; then
+          if pnpm install --frozen-lockfile && node src/measure/measure.js --out="$RUNNER_TEMP/base.json"; then
             echo "measured=true" >> "$GITHUB_OUTPUT"
           else
             echo "::warning::The base cannot be measured, so there is no delta"
           fi
 
       - name: Measure the change
-        run: node src/measure.js --out="$RUNNER_TEMP/head.json"
+        run: node src/measure/measure.js --out="$RUNNER_TEMP/head.json"
 
       - name: Delta
         if: steps.base.outputs.measured == 'true'

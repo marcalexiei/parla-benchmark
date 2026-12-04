@@ -3,5 +3,5 @@ pre-commit:
   jobs:
     # also when the code drawing them changes
     - name: results
-      glob: '{results/**,README.md,src/{overview,render,results,tables}.js}'
+      glob: '{results/**,README.md,src/results.js,src/report/*.js}'
       run: pnpm render && git add README.md results

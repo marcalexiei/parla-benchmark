@@ -40,7 +40,7 @@ export default defineConfig({
 
   overrides: [
     {
-      files: ['src/*.{spec,bench}.js'],
+      files: ['src/**/*.{spec,bench}.js'],
       ...vitestConfig,
       // Enabling `jest` alongside `vitest` reports every shared rule twice.
       plugins: ['vitest'],
@@ -52,7 +52,7 @@ export default defineConfig({
     },
     {
       // A bench measures; `formatting.spec.js` asserts the output.
-      files: ['src/*.bench.js'],
+      files: ['src/**/*.bench.js'],
       plugins: ['vitest'],
       rules: { 'vitest/expect-expect': 'off' },
     },
