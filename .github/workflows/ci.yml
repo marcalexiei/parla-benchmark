@@ -38,7 +38,7 @@ jobs:
       - name: Install Dependencies
         uses: marcalexiei/github-actions/setup-node-and-pnpm@e6b11d1c3887def7eb406f71776487cca96c3a7d # v4.2.0
 
-      - name: README, tables and overview match the newest run
+      - name: README, tables and overviews match the runs
         run: |
           pnpm render
           git diff --exit-code -- README.md results

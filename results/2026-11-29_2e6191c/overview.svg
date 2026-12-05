@@ -1,214 +1,222 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1020" width="900" height="1020" role="img" aria-label="Parla against other i18n libraries">
 <style>
-svg { --surface: #fcfcfb; --ink: #0b0b0b; --muted: #52514e; --bar: #c3c2b7; --own: #2a78d6 }
+svg { --surface: #fcfcfb; --ink: #0b0b0b; --muted: #52514e; --bar: #c3c2b7; --parla: #2563eb; --i18next: #009688; --react-intl: #6f3c97; --lingui: #ef4242; --paraglide: #e3a324 }
 @media (prefers-color-scheme: dark) {
-  svg { --surface: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --bar: #5c5b57; --own: #3987e5 }
+  svg { --surface: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --bar: #5c5b57; --parla: #60a5fa; --react-intl: #7d47a8 }
 }
 text { font: 12px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: var(--muted) }
 .strong, .title, .head { fill: var(--ink); font-weight: 600 }
 .title { font-size: 14px }
 .head { font-size: 18px }
 .bar { fill: var(--bar) }
-.own { fill: var(--own) }
+.parla { fill: var(--parla) }
+.i18next { fill: var(--i18next) }
+.react-intl { fill: var(--react-intl) }
+.lingui { fill: var(--lingui) }
+.paraglide { fill: var(--paraglide) }
+.i18next-icu { fill: url(#i18next-icu) }
 </style>
+<defs>
+<pattern id="i18next-icu" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="i18next" width="4" height="4" opacity="0.35"/><rect class="i18next" width="2" height="4"/></pattern>
+</defs>
 <rect width="100%" height="100%" rx="8" fill="var(--surface)"/>
 <text x="28" y="34" class="head">Parla against other i18n libraries</text>
 <text x="28" y="54">Parla 2e6191c, 2026-11-29, Apple M3, Node v26.13.1. Linear scales.</text>
 <text x="28" y="90" class="title">Runtime, gzip</text>
 <text x="430" y="90" class="muted" text-anchor="end">lower is better</text>
 <text x="160" y="118" text-anchor="end">paraglide</text>
-<path class="bar" d="M170 108h5.9a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-5.9z"/>
+<path class="bar paraglide" d="M170 108h5.9a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-5.9z"/>
 <text x="187.9" y="118">1.6 kB</text>
 <text x="160" y="140" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M170 130h16.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-16.5z"/>
+<path class="bar parla" d="M170 130h16.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-16.5z"/>
 <text x="198.5" y="140" class="strong">3.2 kB</text>
 <text x="160" y="162" text-anchor="end">lingui</text>
-<path class="bar" d="M170 152h22.1a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-22.1z"/>
+<path class="bar lingui" d="M170 152h22.1a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-22.1z"/>
 <text x="204.1" y="162">4.1 kB</text>
 <text x="160" y="184" text-anchor="end">react-intl</text>
-<path class="bar" d="M170 174h38.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-38.8z"/>
+<path class="bar react-intl" d="M170 174h38.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-38.8z"/>
 <text x="220.8" y="184">6.8 kB</text>
 <text x="160" y="206" text-anchor="end">i18next</text>
-<path class="bar" d="M170 196h107.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-107.4z"/>
+<path class="bar i18next" d="M170 196h107.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-107.4z"/>
 <text x="289.4" y="206">17.6 kB</text>
 <text x="160" y="228" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M170 218h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar i18next-icu" d="M170 218h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="368.0" y="228">30.0 kB</text>
 <text x="470" y="90" class="title">One locale, 200 messages, gzip</text>
 <text x="872" y="90" class="muted" text-anchor="end">lower is better</text>
 <text x="602" y="118" text-anchor="end">paraglide</text>
-<path class="bar" d="M612 108h112.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-112.5z"/>
+<path class="bar paraglide" d="M612 108h112.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-112.5z"/>
 <text x="736.5" y="118">0.8 kB</text>
 <text x="602" y="140" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M612 130h170.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-170.4z"/>
+<path class="bar i18next-icu" d="M612 130h170.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-170.4z"/>
 <text x="794.4" y="140">1.1 kB</text>
 <text x="602" y="162" text-anchor="end">lingui</text>
-<path class="bar" d="M612 152h174.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-174.2z"/>
+<path class="bar lingui" d="M612 152h174.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-174.2z"/>
 <text x="798.2" y="162">1.1 kB</text>
 <text x="602" y="184" text-anchor="end">i18next</text>
-<path class="bar" d="M612 174h179.9a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-179.9z"/>
+<path class="bar i18next" d="M612 174h179.9a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-179.9z"/>
 <text x="803.9" y="184">1.2 kB</text>
 <text x="602" y="206" text-anchor="end">react-intl</text>
-<path class="bar" d="M612 196h184.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-184.5z"/>
+<path class="bar react-intl" d="M612 196h184.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-184.5z"/>
 <text x="808.5" y="206">1.2 kB</text>
 <text x="602" y="228" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M612 218h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar parla" d="M612 218h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="810.0" y="228" class="strong">1.2 kB</text>
 <text x="28" y="278" class="title">Type-check, 200 calls</text>
 <text x="430" y="278" class="muted" text-anchor="end">lower is better</text>
 <text x="160" y="306" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M170 296h0.0a3.1666666666666665 3.1666666666666665 0 0 1 3.1666666666666665 3.1666666666666665v5.666666666666667a3.1666666666666665 3.1666666666666665 0 0 1 -3.1666666666666665 3.1666666666666665h0.0z"/>
+<path class="bar parla" d="M170 296h0.0a3.1666666666666665 3.1666666666666665 0 0 1 3.1666666666666665 3.1666666666666665v5.666666666666667a3.1666666666666665 3.1666666666666665 0 0 1 -3.1666666666666665 3.1666666666666665h0.0z"/>
 <text x="181.2" y="306" class="strong">1 ms</text>
 <text x="160" y="328" text-anchor="end">lingui</text>
-<path class="bar" d="M170 318h0.0a3.1666666666666665 3.1666666666666665 0 0 1 3.1666666666666665 3.1666666666666665v5.666666666666667a3.1666666666666665 3.1666666666666665 0 0 1 -3.1666666666666665 3.1666666666666665h0.0z"/>
+<path class="bar lingui" d="M170 318h0.0a3.1666666666666665 3.1666666666666665 0 0 1 3.1666666666666665 3.1666666666666665v5.666666666666667a3.1666666666666665 3.1666666666666665 0 0 1 -3.1666666666666665 3.1666666666666665h0.0z"/>
 <text x="181.2" y="328">1 ms</text>
 <text x="160" y="350" text-anchor="end">paraglide</text>
-<path class="bar" d="M170 340h2.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-2.3z"/>
+<path class="bar paraglide" d="M170 340h2.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-2.3z"/>
 <text x="184.3" y="350">2 ms</text>
 <text x="160" y="372" text-anchor="end">react-intl</text>
-<path class="bar" d="M170 362h62.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-62.5z"/>
+<path class="bar react-intl" d="M170 362h62.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-62.5z"/>
 <text x="244.5" y="372">21 ms</text>
 <text x="160" y="394" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M170 384h182.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-182.8z"/>
+<path class="bar i18next-icu" d="M170 384h182.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-182.8z"/>
 <text x="364.8" y="394">59 ms</text>
 <text x="160" y="416" text-anchor="end">i18next</text>
-<path class="bar" d="M170 406h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar i18next" d="M170 406h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="368.0" y="416">60 ms</text>
 <text x="470" y="278" class="title">Heap after formatting all</text>
 <text x="872" y="278" class="muted" text-anchor="end">lower is better</text>
 <text x="602" y="306" text-anchor="end">lingui</text>
-<path class="bar" d="M612 296h20.6a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-20.6z"/>
+<path class="bar lingui" d="M612 296h20.6a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-20.6z"/>
 <text x="644.6" y="306">172 kB</text>
 <text x="602" y="328" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M612 318h28.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-28.5z"/>
+<path class="bar parla" d="M612 318h28.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-28.5z"/>
 <text x="652.5" y="328" class="strong">227 kB</text>
 <text x="602" y="350" text-anchor="end">paraglide</text>
-<path class="bar" d="M612 340h36.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-36.5z"/>
+<path class="bar paraglide" d="M612 340h36.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-36.5z"/>
 <text x="660.5" y="350">284 kB</text>
 <text x="602" y="372" text-anchor="end">i18next</text>
-<path class="bar" d="M612 362h62.1a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-62.1z"/>
+<path class="bar i18next" d="M612 362h62.1a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-62.1z"/>
 <text x="686.1" y="372">463 kB</text>
 <text x="602" y="394" text-anchor="end">react-intl</text>
-<path class="bar" d="M612 384h83.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-83.2z"/>
+<path class="bar react-intl" d="M612 384h83.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-83.2z"/>
 <text x="707.2" y="394">611 kB</text>
 <text x="602" y="416" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M612 406h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar i18next-icu" d="M612 406h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="810.0" y="416">1331 kB</text>
 <text x="28" y="466" class="title">Start: import, load, first messages</text>
 <text x="430" y="466" class="muted" text-anchor="end">lower is better</text>
 <text x="160" y="494" text-anchor="end">paraglide</text>
-<path class="bar" d="M170 484h13.1a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-13.1z"/>
+<path class="bar paraglide" d="M170 484h13.1a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-13.1z"/>
 <text x="195.1" y="494">1.24 ms</text>
 <text x="160" y="516" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M170 506h16.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-16.8z"/>
+<path class="bar parla" d="M170 506h16.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-16.8z"/>
 <text x="198.8" y="516" class="strong">1.51 ms</text>
 <text x="160" y="538" text-anchor="end">i18next</text>
-<path class="bar" d="M170 528h40.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-40.0z"/>
+<path class="bar i18next" d="M170 528h40.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-40.0z"/>
 <text x="222.0" y="538">3.20 ms</text>
 <text x="160" y="560" text-anchor="end">lingui</text>
-<path class="bar" d="M170 550h119.7a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-119.7z"/>
+<path class="bar lingui" d="M170 550h119.7a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-119.7z"/>
 <text x="301.7" y="560">8.98 ms</text>
 <text x="160" y="582" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M170 572h174.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-174.5z"/>
+<path class="bar i18next-icu" d="M170 572h174.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-174.5z"/>
 <text x="356.5" y="582">12.95 ms</text>
 <text x="160" y="604" text-anchor="end">react-intl</text>
-<path class="bar" d="M170 594h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar react-intl" d="M170 594h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="368.0" y="604">13.79 ms</text>
 <text x="470" y="466" class="title">Plain string</text>
 <text x="872" y="466" class="muted" text-anchor="end">higher is better</text>
 <text x="602" y="494" text-anchor="end">paraglide</text>
-<path class="bar" d="M612 484h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar paraglide" d="M612 484h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="810.0" y="494">252.6M/s</text>
 <text x="602" y="516" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M612 506h182.1a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-182.1z"/>
+<path class="bar parla" d="M612 506h182.1a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-182.1z"/>
 <text x="806.1" y="516" class="strong">247.5M/s</text>
 <text x="602" y="538" text-anchor="end">react-intl</text>
-<path class="bar" d="M612 528h31.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-31.5z"/>
+<path class="bar react-intl" d="M612 528h31.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-31.5z"/>
 <text x="655.5" y="538">47.1M/s</text>
 <text x="602" y="560" text-anchor="end">lingui</text>
-<path class="bar" d="M612 550h7.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-7.2z"/>
+<path class="bar lingui" d="M612 550h7.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-7.2z"/>
 <text x="631.2" y="560">14.8M/s</text>
 <text x="602" y="582" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M612 572h0.0a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h0.0z"/>
+<path class="bar i18next-icu" d="M612 572h0.0a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h0.0z"/>
 <text x="621.0" y="582">1.2M/s</text>
 <text x="602" y="604" text-anchor="end">i18next</text>
-<path class="bar" d="M612 594h0.0a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h0.0z"/>
+<path class="bar i18next" d="M612 594h0.0a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h0.0z"/>
 <text x="621.0" y="604">1.0M/s</text>
 <text x="28" y="654" class="title">Interpolation</text>
 <text x="430" y="654" class="muted" text-anchor="end">higher is better</text>
 <text x="160" y="682" text-anchor="end">paraglide</text>
-<path class="bar" d="M170 672h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar paraglide" d="M170 672h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="368.0" y="682">93.0M/s</text>
 <text x="160" y="704" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M170 694h182.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-182.4z"/>
+<path class="bar parla" d="M170 694h182.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-182.4z"/>
 <text x="364.4" y="704" class="strong">91.2M/s</text>
 <text x="160" y="726" text-anchor="end">lingui</text>
-<path class="bar" d="M170 716h11.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-11.3z"/>
+<path class="bar lingui" d="M170 716h11.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-11.3z"/>
 <text x="193.3" y="726">7.5M/s</text>
 <text x="160" y="748" text-anchor="end">react-intl</text>
-<path class="bar" d="M170 738h0.0a2.310739934446402 2.310739934446402 0 0 1 2.310739934446402 2.310739934446402v7.378520131107196a2.310739934446402 2.310739934446402 0 0 1 -2.310739934446402 2.310739934446402h0.0z"/>
+<path class="bar react-intl" d="M170 738h0.0a2.310739934446402 2.310739934446402 0 0 1 2.310739934446402 2.310739934446402v7.378520131107196a2.310739934446402 2.310739934446402 0 0 1 -2.310739934446402 2.310739934446402h0.0z"/>
 <text x="180.3" y="748">1.1M/s</text>
 <text x="160" y="770" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M170 760h0.0a2.122032726392596 2.122032726392596 0 0 1 2.122032726392596 2.122032726392596v7.755934547214808a2.122032726392596 2.122032726392596 0 0 1 -2.122032726392596 2.122032726392596h0.0z"/>
+<path class="bar i18next-icu" d="M170 760h0.0a2.122032726392596 2.122032726392596 0 0 1 2.122032726392596 2.122032726392596v7.755934547214808a2.122032726392596 2.122032726392596 0 0 1 -2.122032726392596 2.122032726392596h0.0z"/>
 <text x="180.1" y="770">1.0M/s</text>
 <text x="160" y="792" text-anchor="end">i18next</text>
-<path class="bar" d="M170 782h0.0a1.6951382127469874 1.6951382127469874 0 0 1 1.6951382127469874 1.6951382127469874v8.609723574506026a1.6951382127469874 1.6951382127469874 0 0 1 -1.6951382127469874 1.6951382127469874h0.0z"/>
+<path class="bar i18next" d="M170 782h0.0a1.6951382127469874 1.6951382127469874 0 0 1 1.6951382127469874 1.6951382127469874v8.609723574506026a1.6951382127469874 1.6951382127469874 0 0 1 -1.6951382127469874 1.6951382127469874h0.0z"/>
 <text x="179.7" y="792">830k/s</text>
 <text x="470" y="654" class="title">Plural, 0 to 999</text>
 <text x="872" y="654" class="muted" text-anchor="end">higher is better</text>
 <text x="602" y="682" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M612 672h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar parla" d="M612 672h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="810.0" y="682" class="strong">83.3M/s</text>
 <text x="602" y="704" text-anchor="end">paraglide</text>
-<path class="bar" d="M612 694h0.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-0.4z"/>
+<path class="bar paraglide" d="M612 694h0.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-0.4z"/>
 <text x="624.4" y="704">1.9M/s</text>
 <text x="602" y="726" text-anchor="end">lingui</text>
-<path class="bar" d="M612 716h0.0a1.911214048239153 1.911214048239153 0 0 1 1.911214048239153 1.911214048239153v8.177571903521693a1.911214048239153 1.911214048239153 0 0 1 -1.911214048239153 1.911214048239153h0.0z"/>
+<path class="bar lingui" d="M612 716h0.0a1.911214048239153 1.911214048239153 0 0 1 1.911214048239153 1.911214048239153v8.177571903521693a1.911214048239153 1.911214048239153 0 0 1 -1.911214048239153 1.911214048239153h0.0z"/>
 <text x="621.9" y="726">838k/s</text>
 <text x="602" y="748" text-anchor="end">i18next</text>
-<path class="bar" d="M612 738h0.0a1.1214724722243643 1.1214724722243643 0 0 1 1.1214724722243643 1.1214724722243643v9.757055055551271a1.1214724722243643 1.1214724722243643 0 0 1 -1.1214724722243643 1.1214724722243643h0.0z"/>
+<path class="bar i18next" d="M612 738h0.0a1.1214724722243643 1.1214724722243643 0 0 1 1.1214724722243643 1.1214724722243643v9.757055055551271a1.1214724722243643 1.1214724722243643 0 0 1 -1.1214724722243643 1.1214724722243643h0.0z"/>
 <text x="621.1" y="748">492k/s</text>
 <text x="602" y="770" text-anchor="end">react-intl</text>
-<path class="bar" d="M612 760h0.0a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h0.0z"/>
+<path class="bar react-intl" d="M612 760h0.0a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h0.0z"/>
 <text x="621.0" y="770">400k/s</text>
 <text x="602" y="792" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M612 782h0.0a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h0.0z"/>
+<path class="bar i18next-icu" d="M612 782h0.0a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h0.0z"/>
 <text x="621.0" y="792">350k/s</text>
 <text x="28" y="842" class="title">Plural, 1,000 and up</text>
 <text x="430" y="842" class="muted" text-anchor="end">higher is better</text>
 <text x="160" y="870" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M170 860h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar parla" d="M170 860h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="368.0" y="870" class="strong">2.4M/s</text>
 <text x="160" y="892" text-anchor="end">paraglide</text>
-<path class="bar" d="M170 882h143.7a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-143.7z"/>
+<path class="bar paraglide" d="M170 882h143.7a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-143.7z"/>
 <text x="325.7" y="892">1.8M/s</text>
 <text x="160" y="914" text-anchor="end">lingui</text>
-<path class="bar" d="M170 904h60.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-60.3z"/>
+<path class="bar lingui" d="M170 904h60.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-60.3z"/>
 <text x="242.3" y="914">805k/s</text>
 <text x="160" y="936" text-anchor="end">i18next</text>
-<path class="bar" d="M170 926h34.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-34.4z"/>
+<path class="bar i18next" d="M170 926h34.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-34.4z"/>
 <text x="216.4" y="936">482k/s</text>
 <text x="160" y="958" text-anchor="end">react-intl</text>
-<path class="bar" d="M170 948h27.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-27.0z"/>
+<path class="bar react-intl" d="M170 948h27.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-27.0z"/>
 <text x="209.0" y="958">388k/s</text>
 <text x="160" y="980" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M170 970h23.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-23.0z"/>
+<path class="bar i18next-icu" d="M170 970h23.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-23.0z"/>
 <text x="205.0" y="980">339k/s</text>
 <text x="470" y="842" class="title">Cold start (create + load + 1 message)</text>
 <text x="872" y="842" class="muted" text-anchor="end">higher is better</text>
 <text x="602" y="870" class="strong" text-anchor="end">parla</text>
-<path class="own" d="M612 860h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
+<path class="bar parla" d="M612 860h186.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-186.0z"/>
 <text x="810.0" y="870" class="strong">1.1M/s</text>
 <text x="602" y="892" text-anchor="end">lingui</text>
-<path class="bar" d="M612 882h78.6a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-78.6z"/>
+<path class="bar lingui" d="M612 882h78.6a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-78.6z"/>
 <text x="702.6" y="892">479k/s</text>
 <text x="602" y="914" text-anchor="end">react-intl</text>
-<path class="bar" d="M612 904h48.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-48.8z"/>
+<path class="bar react-intl" d="M612 904h48.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-48.8z"/>
 <text x="672.8" y="914">306k/s</text>
 <text x="602" y="936" text-anchor="end">i18next</text>
-<path class="bar" d="M612 926h4.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-4.8z"/>
+<path class="bar i18next" d="M612 926h4.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-4.8z"/>
 <text x="628.8" y="936">51k/s</text>
 <text x="602" y="958" text-anchor="end">i18next-icu</text>
-<path class="bar" d="M612 948h3.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-3.3z"/>
+<path class="bar i18next-icu" d="M612 948h3.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-3.3z"/>
 <text x="627.3" y="958">42k/s</text>
 </svg>
