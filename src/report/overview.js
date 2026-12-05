@@ -12,7 +12,34 @@ const BAR = 12;
 const TOP = 74;
 const HEAD = 34;
 
-const metric = ({ title, rows, key, print, up = false }) => ({
+/** Each library's logo color, and its dark one where that sinks into the dark surface. */
+const brand = {
+  parla: { light: '#2563eb', dark: '#60a5fa' },
+  i18next: { light: '#009688' },
+  'react-intl': { light: '#6f3c97', dark: '#7d47a8' },
+  lingui: { light: '#ef4242' },
+  paraglide: { light: '#e3a324' },
+};
+// i18next-icu has i18next's brand: hatched, to tell the two apart.
+const HATCHED = { 'i18next-icu': 'i18next' };
+
+const colors = (mode) =>
+  Object.entries(brand)
+    .filter(([, color]) => color[mode])
+    .map(([id, color]) => `--${id}: ${color[mode]}`)
+    .join('; ');
+const fills = [
+  ...Object.keys(brand).map((id) => `.${id} { fill: var(--${id}) }`),
+  ...Object.keys(HATCHED).map((id) => `.${id} { fill: url(#${id}) }`),
+].join('\n');
+const hatches = Object.entries(HATCHED)
+  .map(
+    ([id, of]) =>
+      `<pattern id="${id}" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="${of}" width="4" height="4" opacity="0.35"/><rect class="${of}" width="2" height="4"/></pattern>`,
+  )
+  .join('\n');
+
+const metric = ({ title, rows = [], key, print, up = false }) => ({
   title,
   hint: up ? 'higher is better' : 'lower is better',
   print,
@@ -53,9 +80,10 @@ const escape = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 /** Square at the baseline, rounded at the end. */
-const bar = ({ x, y, width, own }) => {
+const bar = ({ x, y, width, id }) => {
   const round = Math.min(4, width);
-  return `<path class="${own ? 'own' : 'bar'}" d="M${x} ${y}h${(width - round).toFixed(1)}a${round} ${round} 0 0 1 ${round} ${round}v${BAR - 2 * round}a${round} ${round} 0 0 1 ${-round} ${round}h${(-(width - round)).toFixed(1)}z"/>`;
+  // A variant's row, `i18next selector`, wears its library's color.
+  return `<path class="bar ${id.split(' ')[0]}" d="M${x} ${y}h${(width - round).toFixed(1)}a${round} ${round} 0 0 1 ${round} ${round}v${BAR - 2 * round}a${round} ${round} 0 0 1 ${-round} ${round}h${(-(width - round)).toFixed(1)}z"/>`;
 };
 
 const panel = ({ title, hint, bars, print }, { x, y }) => {
@@ -68,7 +96,7 @@ const panel = ({ title, hint, bars, print }, { x, y }) => {
     const text = `y="${top + BAR - 2}"${own ? ' class="strong"' : ''}`;
     return [
       `<text x="${start - 10}" ${text} text-anchor="end">${escape(id)}</text>`,
-      bar({ x: start, y: top, width, own }),
+      bar({ x: start, y: top, width, id }),
       `<text x="${(start + width + 8).toFixed(1)}" ${text}>${escape(print(value))}</text>`,
     ].join('\n');
   });
@@ -80,7 +108,8 @@ const panel = ({ title, hint, bars, print }, { x, y }) => {
 };
 
 export function overview(data) {
-  const panels = metrics(data);
+  // an older run measured fewer
+  const panels = metrics(data).filter(({ bars }) => bars.length > 0);
   const rows = Math.max(...panels.map(({ bars }) => bars.length));
   const step = HEAD + rows * ROW + 22;
   const height = TOP + Math.ceil(panels.length / 2) * step + 6;
@@ -91,17 +120,20 @@ export function overview(data) {
   const subtitle = `Parla ${data.parla}, ${data.date.slice(0, 10)}, ${data.cpu}, Node ${data.node}. Linear scales.`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" width="${WIDTH}" height="${height}" role="img" aria-label="Parla against other i18n libraries">
 <style>
-svg { --surface: #fcfcfb; --ink: #0b0b0b; --muted: #52514e; --bar: #c3c2b7; --own: #2a78d6 }
+svg { --surface: #fcfcfb; --ink: #0b0b0b; --muted: #52514e; --bar: #c3c2b7; ${colors('light')} }
 @media (prefers-color-scheme: dark) {
-  svg { --surface: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --bar: #5c5b57; --own: #3987e5 }
+  svg { --surface: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --bar: #5c5b57; ${colors('dark')} }
 }
 text { font: 12px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: var(--muted) }
 .strong, .title, .head { fill: var(--ink); font-weight: 600 }
 .title { font-size: 14px }
 .head { font-size: 18px }
 .bar { fill: var(--bar) }
-.own { fill: var(--own) }
+${fills}
 </style>
+<defs>
+${hatches}
+</defs>
 <rect width="100%" height="100%" rx="8" fill="var(--surface)"/>
 <text x="${PADDING}" y="34" class="head">Parla against other i18n libraries</text>
 <text x="${PADDING}" y="54">${escape(subtitle)}</text>

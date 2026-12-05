@@ -7,7 +7,7 @@ pnpm parla:update   # local only: pack ../parla and install it instead of the pu
 pnpm parla:npm      # back to the published Parla
 pnpm test           # every library formats the same text
 pnpm bench          # size, types, memory, start, perf; writes results/<date>_<Parla>/ and the results below
-pnpm render         # the newest run's tables and image, and the results below (the pre-commit hook runs it)
+pnpm render         # every run's tables and image, and the results below (the pre-commit hook runs it)
 pnpm delta a.json b.json   # what changed between two runs' data
 ```
 
